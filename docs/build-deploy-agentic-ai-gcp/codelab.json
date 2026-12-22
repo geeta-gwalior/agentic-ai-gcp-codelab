@@ -1,0 +1,27 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-23T00:41:12+05:30",
+  "id": "build-deploy-agentic-ai-gcp",
+  "duration": 105,
+  "title": "Build \u0026 Deploy Agentic AI Applications on Google Cloud",
+  "summary": "A step-by-step hands-on workshop to claim your $5 Google Cloud credits, build a multi-agent AI application with Google ADK and Gemini on Vertex AI, and deploy it live to Google Cloud Run.",
+  "source": "codelab.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "ai",
+    "cloud",
+    "python",
+    "adk"
+  ],
+  "tags": [
+    "web"
+  ],
+  "feedback": "https://github.com/geeta-gwalior/agentic-ai-gcp-codelab/issues",
+  "url": "build-deploy-agentic-ai-gcp"
+}

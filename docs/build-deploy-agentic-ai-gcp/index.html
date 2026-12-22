@@ -1,0 +1,651 @@
+
+<!doctype html>
+
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#4F7DC9">
+  <meta charset="UTF-8">
+  <title>Build &amp; Deploy Agentic AI Applications on Google Cloud</title>
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Code+Pro:400|Roboto:400,300,400italic,500,700|Roboto+Mono">
+  <link rel="stylesheet" href="//fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://storage.googleapis.com/claat-public/codelab-elements.css">
+  <style>
+    .success {
+      color: #1e8e3e;
+    }
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <google-codelab-analytics gaid="UA-49880327-14" ga4id=""></google-codelab-analytics>
+  <google-codelab codelab-gaid=""
+                  codelab-ga4id=""
+                  id="build-deploy-agentic-ai-gcp"
+                  title="Build &amp; Deploy Agentic AI Applications on Google Cloud"
+                  environment="web"
+                  feedback-link="https://github.com/geeta-gwalior/agentic-ai-gcp-codelab/issues">
+    
+      <google-codelab-step label="Welcome &amp; Workshop Overview" duration="5">
+        <p>Welcome to <strong>Build &amp; Deploy Agentic AI Applications on Google Cloud</strong> — a live, hands-on virtual workshop led by <strong>Geeta Kakrani</strong> (Google Developer Expert in AI/ML).</p>
+<p>In the next ~2 hours, we will move beyond theory and build a real, production-ready <strong>Agentic AI Application</strong> from scratch and deploy it live on <strong>Google Cloud Run</strong>.</p>
+<h2 is-upgraded>What You Will Build</h2>
+<p>You will build <strong>TripGenie (</strong></p>
+<p><strong><code>city_concierge</code></strong></p>
+<p><strong>)</strong> — a <strong>Multi-Agent AI Travel &amp; City Concierge</strong> powered by <strong>Google Agent Development Kit (ADK)</strong> and <strong>Gemini 2.5 Flash on Vertex AI</strong>:</p>
+<ul>
+<li><strong>Custom Python Tools</strong> — Calculate trip budgets and generate smart packing checklists using Python functions.</li>
+<li><strong>Live Google Search Agent (</strong><strong><code>AgentTool</code></strong><strong>)</strong> — A dedicated specialist sub-agent grounded in real-time Google Search for up-to-date attractions, weather, and local tips.</li>
+<li><strong>Root Orchestrator Agent</strong> — Automatically decides which tool or sub-agent to call based on what the user asks.</li>
+<li><strong>Live Cloud Deployment</strong> — Deployed as a serverless web app on <strong>Google Cloud Run</strong> with an interactive chat UI you can share with anyone.</li>
+</ul>
+<h2 is-upgraded>What You Will Learn</h2>
+<ul>
+<li>How to claim and verify your <strong>$5 Google Cloud Workshop Credits</strong> (no credit card required).</li>
+<li>How AI Agents differ from simple chatbots (Reasoning + Tools + Orchestration).</li>
+<li>How to build single-agent and multi-agent systems using <strong>Google ADK (</strong><strong><code>google-adk</code></strong><strong>)</strong>.</li>
+<li>How to test and inspect agent tool calls visually using <strong>ADK Web UI (</strong><strong><code>adk web</code></strong><strong>)</strong>.</li>
+<li>How to deploy your agent live to <strong>Google Cloud Run</strong> in a single command.</li>
+</ul>
+<h2 is-upgraded>Prerequisites</h2>
+<ul>
+<li>A <strong>personal Google account (Gmail)</strong> (recommended over corporate or university accounts).</li>
+<li>A modern web browser (Chrome recommended).</li>
+<li>Basic Python familiarity — <strong>no prior AI Agent or Google Cloud experience is required!</strong></li>
+</ul>
+<p>Positive : <strong>Zero Local Setup Needed!</strong> We will run everything inside <strong>Google Cloud Shell</strong> directly in your browser. You do not need to install Python, Docker, or <code>gcloud</code> on your laptop.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Claim Your $5 Google Cloud Credits" duration="10">
+        <p>Google Cloud has approved <strong>$5 in free trial credits</strong> for every participant in this workshop — <strong>no credit card or payment details required</strong>. Follow these exact steps to claim your credits and verify your billing account.</p>
+<h2 is-upgraded>Step 1: Prepare Your Browser</h2>
+<ol type="1">
+<li>Open a <strong>Google Chrome</strong> window signed into your <strong>personal Gmail account</strong>.</li>
+<li>Avoid using a work, company, or college/university Google Workspace account, as administrators often block external billing accounts.</li>
+</ol>
+<p>Negative : <strong>Troubleshooting Tip:</strong> If you are signed into multiple Google accounts in the same browser, open an <strong>Incognito Window</strong> (<code>Ctrl + Shift + N</code> on Windows / <code>Cmd + Shift + N</code> on Mac) before clicking the credit link so the credit attaches to the right Gmail account.</p>
+<h2 is-upgraded>Step 2: Open the Workshop Credit Claim Link</h2>
+<ol type="1">
+<li>Open the <strong>Google Cloud Credit Claim Link</strong> shared by Geeta in the <strong>Google Meet chat</strong>: <pre><code language="language-text" class="language-text">https://trygcp.dev/claim/YOUR-WORKSHOP-CODE
+</code></pre>
+<em>(Instructor Note: Replace </em><em><code>YOUR-WORKSHOP-CODE</code></em><em> with the exact workshop credit URL before publishing, or copy the link shared live in Google Meet chat.)</em></li>
+<li>Sign in with your personal Gmail account if prompted.</li>
+<li>Review the credit details confirming <strong>$5 in Google Cloud Credits</strong> for this workshop.</li>
+<li>Click <strong>Accept and Continue</strong> (or <strong>Claim Credits</strong>).</li>
+</ol>
+<h2 is-upgraded>Step 3: Verify Your Credits in Google Cloud Console</h2>
+<ol type="1">
+<li>After accepting, you will be redirected to the <strong>Google Cloud Console</strong> (<a href="https://console.cloud.google.com" target="_blank">console.cloud.google.com</a>).</li>
+<li>Open the left-hand navigation menu (<strong>☰</strong>) → click <strong>Billing</strong>.</li>
+<li>If prompted to select a billing account, choose <strong>Google Cloud Platform Trial Billing Account</strong> (or the newly created credits billing account).</li>
+<li>In the left sidebar under Billing, click <strong>Credits</strong>.</li>
+<li>Confirm that you see your <strong>$5.00 promotional credit</strong> listed as <strong>Active</strong>.</li>
+</ol>
+<p>Positive : <strong>You will NOT be charged!</strong> Once the $5 credit is applied, all Vertex AI API calls and Cloud Run deployments in this workshop will consume only a few cents from your promotional credit.</p>
+<h2 is-upgraded>Step 4: Create a New Google Cloud Project</h2>
+<ol type="1">
+<li>In the top navigation bar of the Google Cloud Console, click the <strong>Project Selector</strong> dropdown (next to the Google Cloud logo).</li>
+<li>Click <strong>New Project</strong> (top right of the modal).</li>
+<li>Enter a project name, for example: <pre><code language="language-text" class="language-text">adk-agent-workshop
+</code></pre>
+</li>
+<li>Under <strong>Billing account</strong>, make sure your <strong>Credits Billing Account</strong> is selected.</li>
+<li>Click <strong>Create</strong> and wait ~10 seconds.</li>
+<li>Once created, click <strong>Select Project</strong> from the notification bell (or select it from the top Project Selector dropdown).</li>
+</ol>
+<p>Positive : <strong>Checkpoint!</strong> Make sure your new project name appears in the top bar of the Google Cloud Console before moving to the next step.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Understanding AI Agents &amp; Google ADK" duration="5">
+        <p>Before writing code, let&#39;s build a crystal-clear mental model of what makes an application <strong>Agentic</strong>.</p>
+<h2 is-upgraded>Chatbot vs. AI Agent</h2>
+<table>
+<tr><td colspan="1" rowspan="1"><p>Feature</p>
+</td><td colspan="1" rowspan="1"><p>Traditional LLM / Chatbot</p>
+</td><td colspan="1" rowspan="1"><p>Agentic AI Application</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Capability</strong></p>
+</td><td colspan="1" rowspan="1"><p>Generates text from training data only</p>
+</td><td colspan="1" rowspan="1"><p>Reasons, plans, and <strong>takes actions</strong></p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Tools</strong></p>
+</td><td colspan="1" rowspan="1"><p>None</p>
+</td><td colspan="1" rowspan="1"><p>Calls Python functions, APIs, Search, Databases</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Fresh Data</strong></p>
+</td><td colspan="1" rowspan="1"><p>Frozen at model cutoff</p>
+</td><td colspan="1" rowspan="1"><p>Fetches live web data via Google Search</p>
+</td></tr>
+<tr><td colspan="1" rowspan="1"><p><strong>Architecture</strong></p>
+</td><td colspan="1" rowspan="1"><p>Single prompt → single response</p>
+</td><td colspan="1" rowspan="1"><p><strong>Multi-agent delegation</strong> across specialists</p>
+</td></tr>
+</table>
+<h2 is-upgraded>Our Multi-Agent Architecture</h2>
+<pre><code language="language-text" class="language-text">                       ┌──────────────────────────────────┐
+      User Prompt ───▶ │   Root Agent: city_concierge     │
+                       │     (Gemini 2.5 Flash / ADK)     │
+                       └───────────┬──────────────────────┘
+                                   │
+             ┌─────────────────────┼─────────────────────┐
+             ▼                     ▼                     ▼
+  ┌────────────────────┐ ┌────────────────────┐ ┌──────────────────────┐
+  │  Custom Tool #1    │ │  Custom Tool #2    │ │  Specialist Sub-Agent│
+  │ estimate_budget()  │ │ packing_checklist()│ │  web_search_agent    │
+  │  (Pure Python)     │ │  (Pure Python)     │ │  (google_search)     │
+  └────────────────────┘ └────────────────────┘ └──────────────────────┘
+</code></pre>
+<h2 is-upgraded>Why Google Agent Development Kit (ADK)?</h2>
+<ul>
+<li><strong>Code-First Python:</strong> Define agents, tools, and multi-agent teams cleanly in Python.</li>
+<li><strong>Built-in Developer UI (</strong><strong><code>adk web</code></strong><strong>):</strong> Visually inspect every prompt, tool call, argument, and response in real time.</li>
+<li><strong>One-Command Cloud Deployment (</strong><strong><code>adk deploy cloud_run</code></strong><strong>):</strong> Go from local prototype to a live HTTPS URL on Google Cloud Run without writing a Dockerfile.</li>
+</ul>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Set Up Google Cloud Shell &amp; Enable APIs" duration="10">
+        <p>Now let&#39;s launch <strong>Google Cloud Shell</strong> and prepare our Google Cloud project.</p>
+<h2 is-upgraded>Step 1: Open Google Cloud Shell</h2>
+<ol type="1">
+<li>In the top-right toolbar of the Google Cloud Console, click the <strong>Activate Cloud Shell</strong> icon (<code>>_</code>).</li>
+<li>A terminal pane will open at the bottom of your browser. Wait ~15 seconds for it to provision.</li>
+<li>If a popup asks <strong>&#34;Authorize Cloud Shell&#34;</strong>, click <strong>Authorize</strong>.</li>
+</ol>
+<p>Positive : <strong>Pro Tip:</strong> Click the <strong>Open Editor</strong> button (pencil icon) or <strong>Open in new window</strong> button at the top right of the Cloud Shell pane if you want a larger full-screen workspace.</p>
+<h2 is-upgraded>Step 2: Set Your Project &amp; Environment Variables</h2>
+<p>Run the following commands in your Cloud Shell terminal to verify your active project and save environment variables:</p>
+<pre><code language="language-bash" class="language-bash"># Check your active project ID
+gcloud config get-value project
+</code></pre>
+<p>If the output is empty or shows the wrong project, set it explicitly (replace <code>YOUR_PROJECT_ID</code> with your actual Project ID from the Cloud Console):</p>
+<pre><code language="language-bash" class="language-bash">gcloud config set project YOUR_PROJECT_ID
+</code></pre>
+<p>Now export the environment variables we will use throughout this workshop:</p>
+<pre><code language="language-bash" class="language-bash">export GOOGLE_CLOUD_PROJECT=$(gcloud config get-value project)
+export GOOGLE_CLOUD_LOCATION=&#34;us-central1&#34;
+export GOOGLE_GENAI_USE_VERTEXAI=&#34;TRUE&#34;
+
+echo &#34;Project:  $GOOGLE_CLOUD_PROJECT&#34;
+echo &#34;Location: $GOOGLE_CLOUD_LOCATION&#34;
+</code></pre>
+<p>Verify that <code>Project:</code> prints your actual Google Cloud Project ID.</p>
+<h2 is-upgraded>Step 3: Enable Required Google Cloud APIs</h2>
+<p>Our agent needs <strong>Vertex AI</strong> (for Gemini 2.5 Flash), <strong>Cloud Run</strong> (to host the live app), <strong>Cloud Build</strong>, and <strong>Artifact Registry</strong> (to package the container automatically).</p>
+<p>Enable all four APIs with a single command:</p>
+<pre><code language="language-bash" class="language-bash">gcloud services enable \
+  aiplatform.googleapis.com \
+  run.googleapis.com \
+  cloudbuild.googleapis.com \
+  artifactregistry.googleapis.com
+</code></pre>
+<p>This usually takes <strong>30 to 60 seconds</strong>. Wait until you see <code>Operation ... finished successfully.</code></p>
+<h2 is-upgraded>Step 4: Create a Project Folder &amp; Python Virtual Environment</h2>
+<p>Let&#39;s create a clean workspace and install <strong>Google ADK (</strong></p>
+<p><strong><code>google-adk</code></strong></p>
+<p><strong>)</strong>:</p>
+<pre><code language="language-bash" class="language-bash">mkdir -p ~/adk-workshop &amp;&amp; cd ~/adk-workshop
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install google-adk
+</code></pre>
+<p>Verify that ADK is installed correctly:</p>
+<pre><code language="language-bash" class="language-bash">adk --version
+</code></pre>
+<p>Positive : <strong>Checkpoint!</strong> If <code>adk --version</code> prints a version number without errors, your Cloud Shell environment is 100% ready.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Build Your First Agent with Custom Tools" duration="15">
+        <p>In Google ADK, every agent lives in a Python package folder containing:</p>
+<ul>
+<li><code>__init__.py</code> — Exports the agent module.</li>
+<li><code>agent.py</code> — Defines <code>root_agent</code> and its tools.</li>
+<li><code>.env</code> — Stores environment configuration (Vertex AI mode, Project ID, Region).</li>
+</ul>
+<h2 is-upgraded>Step 1: Create the Agent Directory Structure</h2>
+<p>Make sure you are inside <code>~/adk-workshop</code> with your <code>.venv</code> activated, then run:</p>
+<pre><code language="language-bash" class="language-bash">cd ~/adk-workshop
+mkdir -p city_concierge
+</code></pre>
+<h2 is-upgraded>Step 2: Create the <code>.env</code> Configuration File</h2>
+<p>Run this command to write your <code>.env</code> file automatically using your active project ID:</p>
+<pre><code language="language-bash" class="language-bash">cat &lt;&lt;EOF &gt; city_concierge/.env
+GOOGLE_GENAI_USE_VERTEXAI=TRUE
+GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT}
+GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION}
+EOF
+
+cat city_concierge/.env
+</code></pre>
+<p>Confirm that <code>GOOGLE_CLOUD_PROJECT=</code> has your real Project ID (not blank!).</p>
+<h2 is-upgraded>Step 3: Create <code>city_concierge/__init__.py</code></h2>
+<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; city_concierge/__init__.py
+from . import agent
+EOF
+</code></pre>
+<h2 is-upgraded>Step 4: Write <code>city_concierge/agent.py</code> (Single Agent + Custom Python Tools)</h2>
+<p>Let&#39;s give our agent two real Python tools:</p>
+<ol type="1">
+<li><code>estimate_trip_budget</code> — Calculates a realistic trip budget breakdown (stay, food, local transport, activities).</li>
+<li><code>get_packing_checklist</code> — Generates a tailored packing list based on climate and trip style.</li>
+</ol>
+<p>Notice how <strong>type hints</strong> and <strong>clear docstrings</strong> tell Gemini <em>when</em> and <em>how</em> to call each Python function!</p>
+<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; city_concierge/agent.py
+from google.adk.agents import LlmAgent
+
+
+def estimate_trip_budget(
+    city: str,
+    days: int,
+    travel_style: str = &#34;mid-range&#34;,
+    currency: str = &#34;USD&#34;,
+) -&gt; dict:
+    &#34;&#34;&#34;Estimates a daily and total trip budget for a destination.
+
+    Args:
+        city: Name of the destination city (e.g., &#34;Tokyo&#34;, &#34;Bengaluru&#34;, &#34;Paris&#34;).
+        days: Number of days for the trip (must be &gt;= 1).
+        travel_style: One of &#34;budget&#34;, &#34;mid-range&#34;, or &#34;luxury&#34;.
+        currency: Currency label for display (default: &#34;USD&#34;).
+
+    Returns:
+        A dictionary containing the itemized daily and total estimated budget.
+    &#34;&#34;&#34;
+    days = max(1, days)
+    style = travel_style.lower().strip()
+
+    daily_rates_usd = {
+        &#34;budget&#34;: {&#34;stay&#34;: 40, &#34;food&#34;: 20, &#34;transport&#34;: 10, &#34;activities&#34;: 15},
+        &#34;mid-range&#34;: {&#34;stay&#34;: 120, &#34;food&#34;: 45, &#34;transport&#34;: 25, &#34;activities&#34;: 35},
+        &#34;luxury&#34;: {&#34;stay&#34;: 320, &#34;food&#34;: 110, &#34;transport&#34;: 60, &#34;activities&#34;: 90},
+    }
+    rates = daily_rates_usd.get(style, daily_rates_usd[&#34;mid-range&#34;])
+    daily_total = sum(rates.values())
+    trip_total = daily_total * days
+
+    return {
+        &#34;status&#34;: &#34;success&#34;,
+        &#34;city&#34;: city,
+        &#34;days&#34;: days,
+        &#34;travel_style&#34;: style if style in daily_rates_usd else &#34;mid-range&#34;,
+        &#34;currency&#34;: currency,
+        &#34;daily_breakdown_usd&#34;: rates,
+        &#34;daily_total_usd&#34;: daily_total,
+        &#34;estimated_total_usd&#34;: trip_total,
+        &#34;note&#34;: &#34;Estimates exclude international flights.&#34;,
+    }
+
+
+def get_packing_checklist(climate: str, days: int, trip_type: str = &#34;leisure&#34;) -&gt; dict:
+    &#34;&#34;&#34;Generates a smart packing checklist tailored to climate and trip type.
+
+    Args:
+        climate: Expected weather, e.g., &#34;warm&#34;, &#34;cold&#34;, &#34;rainy&#34;, or &#34;mild&#34;.
+        days: Number of days for the trip.
+        trip_type: Purpose of the trip, e.g., &#34;leisure&#34;, &#34;business&#34;, or &#34;adventure&#34;.
+
+    Returns:
+        A dictionary with categorized packing essentials.
+    &#34;&#34;&#34;
+    essentials = [
+        &#34;Passport / Government ID&#34;,
+        &#34;Phone charger &amp; power bank&#34;,
+        &#34;Universal travel adapter&#34;,
+        f&#34;{min(days + 1, 7)} sets of outfits&#34;,
+        &#34;Personal toiletries &amp; medications&#34;,
+    ]
+
+    climate_items = {
+        &#34;warm&#34;: [&#34;Sunscreen (SPF 50)&#34;, &#34;Sunglasses&#34;, &#34;Breathable cotton wear&#34;, &#34;Reusable water bottle&#34;],
+        &#34;cold&#34;: [&#34;Insulated jacket&#34;, &#34;Thermal layers&#34;, &#34;Gloves &amp; beanie&#34;, &#34;Warm socks&#34;],
+        &#34;rainy&#34;: [&#34;Compact umbrella&#34;, &#34;Waterproof rain jacket&#34;, &#34;Water-resistant shoes&#34;, &#34;Quick-dry pouch&#34;],
+        &#34;mild&#34;: [&#34;Light jacket or cardigan&#34;, &#34;Comfortable walking shoes&#34;, &#34;Layering t-shirts&#34;],
+    }
+
+    type_items = {
+        &#34;business&#34;: [&#34;Laptop &amp; charger&#34;, &#34;Formal attire&#34;, &#34;Business cards / LinkedIn QR&#34;],
+        &#34;adventure&#34;: [&#34;Hiking shoes&#34;, &#34;Daypack&#34;, &#34;First-aid mini kit&#34;, &#34;Quick-dry towel&#34;],
+        &#34;leisure&#34;: [&#34;Camera / extra storage&#34;, &#34;Casual evening outfit&#34;, &#34;Day tote bag&#34;],
+    }
+
+    return {
+        &#34;status&#34;: &#34;success&#34;,
+        &#34;climate&#34;: climate,
+        &#34;trip_type&#34;: trip_type,
+        &#34;essentials&#34;: essentials,
+        &#34;weather_specific&#34;: climate_items.get(climate.lower(), climate_items[&#34;mild&#34;]),
+        &#34;trip_specific&#34;: type_items.get(trip_type.lower(), type_items[&#34;leisure&#34;]),
+    }
+
+
+root_agent = LlmAgent(
+    name=&#34;city_concierge&#34;,
+    model=&#34;gemini-2.5-flash&#34;,
+    description=&#34;A helpful AI travel and city concierge that plans trips, estimates budgets, and prepares packing lists.&#34;,
+    instruction=&#34;&#34;&#34;You are TripGenie, a friendly, concise, and practical AI Travel &amp; City Concierge.
+
+Follow these rules:
+1. When the user asks about trip costs or budgets, ALWAYS call `estimate_trip_budget`.
+2. When the user asks what to pack, ALWAYS call `get_packing_checklist`.
+3. Present tool outputs cleanly with bullet points and helpful travel tips.
+4. Keep responses structured, practical, and easy to skim.
+&#34;&#34;&#34;,
+    tools=[estimate_trip_budget, get_packing_checklist],
+)
+EOF
+</code></pre>
+<p>Positive : <strong>How ADK Works Under the Hood:</strong> You did not write any JSON schemas! ADK automatically inspects the Python function signature, type annotations (<code>str</code>, <code>int</code>), and docstring of <code>estimate_trip_budget</code> and <code>get_packing_checklist</code> and exposes them to Gemini as structured function tools.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Upgrade to Multi-Agent with Live Google Search" duration="15">
+        <p>Right now, our agent can run custom Python tools — but what if a user asks:</p>
+<p><em>&#34;What are the top trending cafes or events happening in Bengaluru this weekend?&#34;</em></p>
+<p>LLMs don&#39;t know live, real-time events unless we give them <strong>Google Search grounding</strong>!</p>
+<p>In Google ADK, the built-in <code>google_search</code> tool cannot be mixed directly inside the same agent alongside custom Python functions. Instead, ADK gives us a powerful <strong>Multi-Agent Pattern</strong>: <strong><code>AgentTool</code></strong>!</p>
+<p>We will:</p>
+<ol type="1">
+<li>Create a specialist <strong><code>web_search_agent</code></strong> whose only job is live web research using <code>google_search</code>.</li>
+<li>Wrap <code>web_search_agent</code> inside <code>AgentTool(agent=web_search_agent)</code>.</li>
+<li>Give that <code>AgentTool</code> to our <strong><code>root_agent</code></strong><strong> (</strong><strong><code>city_concierge</code></strong><strong>)</strong> alongside our custom Python tools!</li>
+</ol>
+<h2 is-upgraded>Update <code>city_concierge/agent.py</code></h2>
+<p>Run the following command to upgrade your agent into a <strong>Multi-Agent System</strong>:</p>
+<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; city_concierge/agent.py
+from google.adk.agents import LlmAgent
+from google.adk.tools import google_search
+from google.adk.tools.agent_tool import AgentTool
+
+
+def estimate_trip_budget(
+    city: str,
+    days: int,
+    travel_style: str = &#34;mid-range&#34;,
+    currency: str = &#34;USD&#34;,
+) -&gt; dict:
+    &#34;&#34;&#34;Estimates a daily and total trip budget for a destination.
+
+    Args:
+        city: Name of the destination city (e.g., &#34;Tokyo&#34;, &#34;Bengaluru&#34;, &#34;Paris&#34;).
+        days: Number of days for the trip (must be &gt;= 1).
+        travel_style: One of &#34;budget&#34;, &#34;mid-range&#34;, or &#34;luxury&#34;.
+        currency: Currency label for display (default: &#34;USD&#34;).
+
+    Returns:
+        A dictionary containing the itemized daily and total estimated budget.
+    &#34;&#34;&#34;
+    days = max(1, days)
+    style = travel_style.lower().strip()
+
+    daily_rates_usd = {
+        &#34;budget&#34;: {&#34;stay&#34;: 40, &#34;food&#34;: 20, &#34;transport&#34;: 10, &#34;activities&#34;: 15},
+        &#34;mid-range&#34;: {&#34;stay&#34;: 120, &#34;food&#34;: 45, &#34;transport&#34;: 25, &#34;activities&#34;: 35},
+        &#34;luxury&#34;: {&#34;stay&#34;: 320, &#34;food&#34;: 110, &#34;transport&#34;: 60, &#34;activities&#34;: 90},
+    }
+    rates = daily_rates_usd.get(style, daily_rates_usd[&#34;mid-range&#34;])
+    daily_total = sum(rates.values())
+    trip_total = daily_total * days
+
+    return {
+        &#34;status&#34;: &#34;success&#34;,
+        &#34;city&#34;: city,
+        &#34;days&#34;: days,
+        &#34;travel_style&#34;: style if style in daily_rates_usd else &#34;mid-range&#34;,
+        &#34;currency&#34;: currency,
+        &#34;daily_breakdown_usd&#34;: rates,
+        &#34;daily_total_usd&#34;: daily_total,
+        &#34;estimated_total_usd&#34;: trip_total,
+        &#34;note&#34;: &#34;Estimates exclude international flights.&#34;,
+    }
+
+
+def get_packing_checklist(climate: str, days: int, trip_type: str = &#34;leisure&#34;) -&gt; dict:
+    &#34;&#34;&#34;Generates a smart packing checklist tailored to climate and trip type.
+
+    Args:
+        climate: Expected weather, e.g., &#34;warm&#34;, &#34;cold&#34;, &#34;rainy&#34;, or &#34;mild&#34;.
+        days: Number of days for the trip.
+        trip_type: Purpose of the trip, e.g., &#34;leisure&#34;, &#34;business&#34;, or &#34;adventure&#34;.
+
+    Returns:
+        A dictionary with categorized packing essentials.
+    &#34;&#34;&#34;
+    essentials = [
+        &#34;Passport / Government ID&#34;,
+        &#34;Phone charger &amp; power bank&#34;,
+        &#34;Universal travel adapter&#34;,
+        f&#34;{min(days + 1, 7)} sets of outfits&#34;,
+        &#34;Personal toiletries &amp; medications&#34;,
+    ]
+
+    climate_items = {
+        &#34;warm&#34;: [&#34;Sunscreen (SPF 50)&#34;, &#34;Sunglasses&#34;, &#34;Breathable cotton wear&#34;, &#34;Reusable water bottle&#34;],
+        &#34;cold&#34;: [&#34;Insulated jacket&#34;, &#34;Thermal layers&#34;, &#34;Gloves &amp; beanie&#34;, &#34;Warm socks&#34;],
+        &#34;rainy&#34;: [&#34;Compact umbrella&#34;, &#34;Waterproof rain jacket&#34;, &#34;Water-resistant shoes&#34;, &#34;Quick-dry pouch&#34;],
+        &#34;mild&#34;: [&#34;Light jacket or cardigan&#34;, &#34;Comfortable walking shoes&#34;, &#34;Layering t-shirts&#34;],
+    }
+
+    type_items = {
+        &#34;business&#34;: [&#34;Laptop &amp; charger&#34;, &#34;Formal attire&#34;, &#34;Business cards / LinkedIn QR&#34;],
+        &#34;adventure&#34;: [&#34;Hiking shoes&#34;, &#34;Daypack&#34;, &#34;First-aid mini kit&#34;, &#34;Quick-dry towel&#34;],
+        &#34;leisure&#34;: [&#34;Camera / extra storage&#34;, &#34;Casual evening outfit&#34;, &#34;Day tote bag&#34;],
+    }
+
+    return {
+        &#34;status&#34;: &#34;success&#34;,
+        &#34;climate&#34;: climate,
+        &#34;trip_type&#34;: trip_type,
+        &#34;essentials&#34;: essentials,
+        &#34;weather_specific&#34;: climate_items.get(climate.lower(), climate_items[&#34;mild&#34;]),
+        &#34;trip_specific&#34;: type_items.get(trip_type.lower(), type_items[&#34;leisure&#34;]),
+    }
+
+
+# Specialist Sub-Agent: Dedicated to live web research using Google Search
+web_search_agent = LlmAgent(
+    name=&#34;web_search_agent&#34;,
+    model=&#34;gemini-2.5-flash&#34;,
+    description=&#34;Searches the live web for real-time city weather, top attractions, restaurants, and local events.&#34;,
+    instruction=&#34;&#34;&#34;You are a live travel research specialist.
+Use the `google_search` tool to find accurate, up-to-date information about destinations,
+current weather, top attractions, local food spots, and travel advisories.
+Return concise, factual bullet points.&#34;&#34;&#34;,
+    tools=[google_search],
+)
+
+# Root Orchestrator Agent: Combines custom Python tools + the Search Specialist Agent
+root_agent = LlmAgent(
+    name=&#34;city_concierge&#34;,
+    model=&#34;gemini-2.5-flash&#34;,
+    description=&#34;A multi-agent AI travel and city concierge with live web search, budget estimation, and packing assistance.&#34;,
+    instruction=&#34;&#34;&#34;You are TripGenie, an expert, friendly AI Travel &amp; City Concierge.
+
+You have three powerful capabilities:
+1. `web_search_agent`: Use this to look up real-time weather, top attractions, food spots, or current events in any city.
+2. `estimate_trip_budget`: Use this whenever the user asks for trip costs or a budget estimate.
+3. `get_packing_checklist`: Use this whenever the user asks what to pack.
+
+When a user asks to plan a complete trip:
+- Call `web_search_agent` to check current weather &amp; top things to do.
+- Call `estimate_trip_budget` for a realistic cost breakdown.
+- Call `get_packing_checklist` based on the climate.
+- Synthesize everything into a clean, inspiring, well-structured travel plan!
+&#34;&#34;&#34;,
+    tools=[
+        AgentTool(agent=web_search_agent),
+        estimate_trip_budget,
+        get_packing_checklist,
+    ],
+)
+EOF
+</code></pre>
+<h2 is-upgraded>Add <code>requirements.txt</code> for Cloud Deployment</h2>
+<p>Create a <code>requirements.txt</code> inside <code>city_concierge/</code> so Cloud Run knows which packages to install:</p>
+<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; city_concierge/requirements.txt
+google-adk&gt;=1.0.0
+EOF
+</code></pre>
+<p>Positive : <strong>Why </strong></p>
+<p><strong><code>AgentTool</code></strong></p>
+<p><strong> is a Game-Changer:</strong> By wrapping <code>web_search_agent</code> as a tool, our root agent can combine live Google Search grounding AND custom Python business logic in a single user turn!</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Test &amp; Inspect Locally with ADK Web UI" duration="15">
+        <p>Before deploying to the cloud, let&#39;s test our multi-agent app interactively inside Cloud Shell using ADK&#39;s built-in visual debugger: <strong><code>adk web</code></strong>.</p>
+<h2 is-upgraded>Step 1: Launch the ADK Web Server</h2>
+<p>Make sure you are in the <strong>parent directory</strong> (<code>~/adk-workshop</code>, NOT inside <code>city_concierge/</code>):</p>
+<pre><code language="language-bash" class="language-bash">cd ~/adk-workshop
+source .venv/bin/activate
+adk web --port 8080
+</code></pre>
+<p>You should see output like:</p>
+<pre><code language="language-text" class="language-text">INFO:     Uvicorn running on http://127.0.0.1:8080 (Press CTRL+C to quit)
+</code></pre>
+<h2 is-upgraded>Step 2: Open Cloud Shell Web Preview</h2>
+<ol type="1">
+<li>Look at the top-right toolbar of your <strong>Cloud Shell</strong> window.</li>
+<li>Click the <strong>Web Preview</strong> icon (a square with an eye / arrow icon).</li>
+<li>Click <strong>Preview on port 8080</strong>.</li>
+<li>A new browser tab will open showing the <strong>ADK Dev UI</strong>!</li>
+</ol>
+<h2 is-upgraded>Step 3: Chat with Your Multi-Agent App</h2>
+<ol type="1">
+<li>In the top-left dropdown of the ADK Dev UI, select <strong><code>city_concierge</code></strong>.</li>
+<li>Try these three prompts one by one and watch the magic happen:</li>
+</ol>
+<p><strong>Prompt 1 — Custom Python Tool:</strong></p>
+<pre><code language="language-text" class="language-text">Estimate a 4-day mid-range trip budget for Kyoto.
+</code></pre>
+<p><strong>Prompt 2 — Live Google Search Specialist Agent:</strong></p>
+<pre><code language="language-text" class="language-text">What are 3 must-visit places in Kyoto right now and what is the weather usually like?
+</code></pre>
+<p><strong>Prompt 3 — Full Multi-Agent Orchestration (All 3 Tools Together!):</strong></p>
+<pre><code language="language-text" class="language-text">Plan a 3-day budget leisure trip to Goa for me. Check top attractions, estimate my budget, and give me a packing checklist for warm weather.
+</code></pre>
+<h2 is-upgraded>Step 4: Inspect the Agent Trace</h2>
+<p>Click on the <strong>Events</strong> or <strong>Trace</strong> tab in the left panel of the ADK Dev UI:</p>
+<ul>
+<li>See the exact moment Gemini decided to invoke <code>web_search_agent</code>, <code>estimate_trip_budget</code>, and <code>get_packing_checklist</code>.</li>
+<li>Inspect the JSON arguments passed to each tool and the raw responses returned!</li>
+</ul>
+<h2 is-upgraded>Step 5: Stop the Local Server</h2>
+<p>Once you&#39;ve verified everything works, return to your Cloud Shell terminal and press <strong><code>Ctrl + C</code></strong> to stop <code>adk web</code>.</p>
+<p>Negative : <strong>Common Error Fix:</strong> If <code>adk web</code> shows an empty dropdown, make sure you ran <code>adk web</code> from <code>~/adk-workshop</code> (the parent folder containing <code>city_concierge/</code>), NOT from inside <code>city_concierge/</code>.</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Deploy Live to Google Cloud Run" duration="20">
+        <p>Now for the most exciting part — let&#39;s deploy our multi-agent application to <strong>Google Cloud Run</strong> so it runs 24/7 on a public HTTPS URL with serverless autoscaling!</p>
+<h2 is-upgraded>Step 1: Confirm Your Environment Variables</h2>
+<p>Run this quick check in Cloud Shell:</p>
+<pre><code language="language-bash" class="language-bash">cd ~/adk-workshop
+source .venv/bin/activate
+
+export GOOGLE_CLOUD_PROJECT=$(gcloud config get-value project)
+export GOOGLE_CLOUD_LOCATION=&#34;us-central1&#34;
+export SERVICE_NAME=&#34;city-concierge-agent&#34;
+export APP_NAME=&#34;city_concierge&#34;
+
+echo &#34;Deploying $APP_NAME to project $GOOGLE_CLOUD_PROJECT in $GOOGLE_CLOUD_LOCATION...&#34;
+</code></pre>
+<h2 is-upgraded>Step 2: Deploy with One Command (<code>adk deploy cloud_run</code>)</h2>
+<p>Run the following command:</p>
+<pre><code language="language-bash" class="language-bash">adk deploy cloud_run \
+  --project=$GOOGLE_CLOUD_PROJECT \
+  --region=$GOOGLE_CLOUD_LOCATION \
+  --service_name=$SERVICE_NAME \
+  --app_name=$APP_NAME \
+  --with_ui \
+  ./city_concierge
+</code></pre>
+<h2 is-upgraded>Step 3: Allow Public Access When Prompted</h2>
+<p>During deployment (which takes ~2–3 minutes), Cloud Run will build a container image automatically using Cloud Build and may ask:</p>
+<pre><code language="language-text" class="language-text">Allow unauthenticated invocations to [city-concierge-agent] (y/N)?
+</code></pre>
+<p>Type <strong><code>y</code></strong> and press <strong>Enter</strong> so you can open your live Agent UI directly in your browser!</p>
+<p>Positive : <strong>What just happened behind the scenes? </strong><code>adk deploy cloud_run --with_ui</code> automatically generated a production Dockerfile, built the container in Cloud Build, pushed it to Artifact Registry, provisioned a Cloud Run service with the ADK Web UI enabled, and gave you a secure HTTPS endpoint!</p>
+<h2 is-upgraded>Step 4: Test Your Live Production Agent!</h2>
+<p>When the command completes, you will see a live URL like:</p>
+<pre><code language="language-text" class="language-text">Service URL: https://city-concierge-agent-xxxxxxxxxx-uc.a.run.app
+</code></pre>
+<ol type="1">
+<li><strong>Click the Service URL</strong> to open your live deployed AI Agent in a new browser tab.</li>
+<li>Select <strong><code>city_concierge</code></strong> in the top-left dropdown.</li>
+<li>Ask it to plan your dream weekend getaway!</li>
+<li><strong>Share your live URL</strong> in the Google Meet chat so everyone can see what you built!</li>
+</ol>
+<h2 is-upgraded>Step 5: Verify in Google Cloud Console (Optional)</h2>
+<ol type="1">
+<li>In the Google Cloud Console, search for <strong>Cloud Run</strong> in the top search bar.</li>
+<li>Click <strong><code>city-concierge-agent</code></strong>.</li>
+<li>Explore the <strong>Metrics</strong>, <strong>Logs</strong>, and <strong>Revisions</strong> tabs — you now have a real, observable, serverless AI agent running in production on Google Cloud.</li>
+</ol>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Clean Up &amp; Protect Your Credits" duration="5">
+        <p>Cloud Run automatically <strong>scales to zero</strong> when nobody is calling your URL, so an idle service costs practically nothing. However, good cloud engineering means cleaning up workshop resources when you&#39;re done experimenting!</p>
+<h2 is-upgraded>Delete the Cloud Run Service (When You&#39;re Done)</h2>
+<p>When you no longer need the live URL, run:</p>
+<pre><code language="language-bash" class="language-bash">gcloud run services delete city-concierge-agent \
+  --region=$GOOGLE_CLOUD_LOCATION \
+  --quiet
+</code></pre>
+<h2 is-upgraded>Check Your Remaining $5 Credits</h2>
+<ol type="1">
+<li>Open the Google Cloud Console → <strong>Billing</strong> → <strong>Credits</strong>.</li>
+<li>Notice how little of your $5 credit was used — you can keep building and experimenting with the remaining balance!</li>
+</ol>
+<p>Negative : <strong>Remember:</strong> Only run the <code>delete</code> command <em>after</em> you&#39;ve finished testing, taking screenshots, or sharing your live demo!</p>
+
+
+      </google-codelab-step>
+    
+      <google-codelab-step label="Congratulations &amp; Next Steps" duration="5">
+        <p><strong>Congratulations!</strong> You just claimed your Google Cloud credits, built a real <strong>Multi-Agent AI Application</strong> with custom Python tools + live Google Search using <strong>Google ADK &amp; Gemini 2.5 Flash</strong>, tested it visually, and deployed it live to <strong>Google Cloud Run</strong>.</p>
+<h2 is-upgraded>Ideas to Extend Your Project</h2>
+<p>Take your <code>city_concierge</code> project even further and add it to your GitHub portfolio:</p>
+<ul>
+<li><strong>Add a Real Weather / Flights API:</strong> Replace mock estimates with live currency conversion or Open-Meteo weather API calls inside your Python tool.</li>
+<li><strong>Connect an MCP Server:</strong> Plug in Model Context Protocol (MCP) tools (e.g., Google Maps, Notion, or BigQuery) directly into your ADK agent.</li>
+<li><strong>Add Persistent Memory:</strong> Store user travel preferences in <strong>Cloud Firestore</strong> so your agent remembers past trips.</li>
+<li><strong>Build a Custom Frontend:</strong> Call your Cloud Run agent&#39;s REST API from a React, Next.js, or Streamlit frontend.</li>
+</ul>
+<h2 is-upgraded>Stay Connected &amp; Keep Learning</h2>
+<p>Want to go deeper into <strong>Google ADK</strong>, <strong>Agentic AI</strong>, and <strong>Google Cloud</strong>?</p>
+<ul>
+<li><strong>YouTube (Google ADK Complete Course): </strong><a href="https://www.youtube.com/@geetakakrani" target="_blank">youtube.com/@geetakakrani</a></li>
+<li><strong>LinkedIn: </strong><a href="https://www.linkedin.com/in/geetakakrani" target="_blank">linkedin.com/in/geetakakrani</a></li>
+<li><strong>GitHub: </strong><a href="https://github.com/geeta-gwalior" target="_blank">github.com/geeta-gwalior</a></li>
+<li><strong>Official Google ADK Docs: </strong><a href="https://google.github.io/adk-docs" target="_blank">google.github.io/adk-docs</a></li>
+</ul>
+<p>Positive : <strong>Share Your Win!</strong> Post a screenshot of your deployed Cloud Run Agent UI on LinkedIn, tag <strong>Geeta Kakrani</strong>, and use <code>#GoogleCloud #GoogleADK #AgenticAI #Gemini</code>.</p>
+
+
+      </google-codelab-step>
+    
+  </google-codelab>
+
+  <script src="https://storage.googleapis.com/claat-public/native-shim.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/custom-elements.min.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/prettify.js"></script>
+  <script src="https://storage.googleapis.com/claat-public/codelab-elements.js"></script>
+  <script src="//support.google.com/inapp/api.js"></script>
+
+</body>
+</html>
