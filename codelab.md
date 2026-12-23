@@ -17,7 +17,7 @@ Welcome to **Build & Deploy Agentic AI Applications on Google Cloud** — a live
 In the next ~2 hours, we will move beyond theory and build a real, production-ready **Agentic AI Application** from scratch and deploy it live on **Google Cloud Run**.
 
 ### What You Will Build
-You will build **TripGenie (`trip_planner`)** — a **Multi-Agent AI Trip Planner** powered by **Google Agent Development Kit (ADK)** and **Gemini 2.5 Flash on Vertex AI**:
+You will build **TripGenie (`trip_planner`)** — a **Multi-Agent AI Trip Planner** powered by **Google Agent Development Kit (ADK)** and **Gemini 3.8 Flash on Vertex AI**:
 
 - **Custom Python Tools** — Calculate trip budgets and generate smart packing checklists using Python functions.
 - **Live Google Search Agent (`AgentTool`)** — A dedicated specialist sub-agent grounded in real-time Google Search for up-to-date attractions, weather, and local tips.
@@ -106,7 +106,7 @@ Before writing code, let's build a crystal-clear mental model of what makes an a
 ```text
                        ┌──────────────────────────────────┐
       User Prompt ───▶ │   Root Agent: trip_planner     │
-                       │     (Gemini 2.5 Flash / ADK)     │
+                       │     (Gemini 3.8 Flash / ADK)     │
                        └───────────┬──────────────────────┘
                                    │
              ┌─────────────────────┼─────────────────────┐
@@ -156,17 +156,19 @@ Now export the environment variables we will use throughout this workshop:
 
 ```bash
 export GOOGLE_CLOUD_PROJECT=$(gcloud config get-value project)
-export GOOGLE_CLOUD_LOCATION="us-central1"
+export GOOGLE_CLOUD_LOCATION="global"
+export CLOUD_RUN_REGION="us-central1"
 export GOOGLE_GENAI_USE_VERTEXAI="TRUE"
 
-echo "Project:  $GOOGLE_CLOUD_PROJECT"
-echo "Location: $GOOGLE_CLOUD_LOCATION"
+echo "Project:          $GOOGLE_CLOUD_PROJECT"
+echo "Vertex Location:  $GOOGLE_CLOUD_LOCATION"
+echo "Cloud Run Region: $CLOUD_RUN_REGION"
 ```
 
 Verify that `Project:` prints your actual Google Cloud Project ID.
 
 ### Step 3: Enable Required Google Cloud APIs
-Our agent needs **Vertex AI** (for Gemini 2.5 Flash), **Cloud Run** (to host the live app), **Cloud Build**, and **Artifact Registry** (to package the container automatically).
+Our agent needs **Vertex AI** (for Gemini 3.8 Flash), **Cloud Run** (to host the live app), **Cloud Build**, and **Artifact Registry** (to package the container automatically).
 
 Enable all four APIs with a single command:
 
@@ -226,10 +228,10 @@ adk create trip_planner
 ```
 
 Follow the interactive prompts in your terminal:
-1. **Choose a model for the root agent:** Select **`gemini-2.5-flash`** (Option `1`).
+1. **Choose a model for the root agent:** Select **`gemini-3.8-flash`** (or Option `1` and update the model in `agent.py`).
 2. **Choose a backend:** Select **`Vertex AI`** (Option `2` — this uses your $5 Google Cloud credits, no API key needed!).
 3. **Enter Google Cloud project ID:** Press **Enter** to accept your active project (or paste your Project ID).
-4. **Enter Google Cloud region:** Press **Enter** to accept **`us-central1`**.
+4. **Enter Google Cloud region:** Type **`global`** and press **Enter** *(required for Gemini 3.x models on Vertex AI)*.
 
 ### Step 2: Inspect the Auto-Generated Files in Cloud Shell Editor
 Look at the **Explorer** sidebar on the left side of **Cloud Shell Editor** — you will see the new **`trip_planner/`** folder automatically created with:
@@ -237,7 +239,7 @@ Look at the **Explorer** sidebar on the left side of **Cloud Shell Editor** — 
 - `trip_planner/agent.py`
 - `trip_planner/.env`
 
-Click **`trip_planner/.env`** in the Explorer sidebar to verify it already contains `GOOGLE_GENAI_USE_VERTEXAI=1`, your Project ID, and `us-central1`!
+Click **`trip_planner/.env`** in the Explorer sidebar to verify it already contains `GOOGLE_GENAI_USE_VERTEXAI=1`, your Project ID, and `GOOGLE_CLOUD_LOCATION=global`!
 
 Positive
 : **Quick Test (Optional):** You can already chat with the starter agent right now by running `adk run trip_planner` in the terminal and typing `exit` when done!
@@ -342,7 +344,7 @@ def get_packing_checklist(climate: str, days: int, trip_type: str = "leisure") -
 
 root_agent = Agent(
     name="trip_planner",
-    model="gemini-2.5-flash",
+    model="gemini-3.8-flash",
     description="A helpful AI trip planner that plans trips, estimates budgets, and prepares packing lists.",
     instruction="""You are TripGenie, a friendly, concise, and practical AI Trip Planner.
 
@@ -474,7 +476,7 @@ def get_packing_checklist(climate: str, days: int, trip_type: str = "leisure") -
 # Specialist Sub-Agent: Dedicated to live web research using Google Search
 web_search_agent = Agent(
     name="web_search_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.8-flash",
     description="Searches the live web for real-time city weather, top attractions, restaurants, and local events.",
     instruction="""You are a live travel research specialist.
 Use the `google_search` tool to find accurate, up-to-date information about destinations,
@@ -486,7 +488,7 @@ Return concise, factual bullet points.""",
 # Root Orchestrator Agent: Combines custom Python tools + the Search Specialist Agent
 root_agent = Agent(
     name="trip_planner",
-    model="gemini-2.5-flash",
+    model="gemini-3.8-flash",
     description="A multi-agent AI trip planner with live web search, budget estimation, and packing assistance.",
     instruction="""You are TripGenie, an expert, friendly AI Trip Planner.
 
@@ -583,7 +585,7 @@ Once you've verified everything works, return to your Cloud Shell terminal and p
 Negative
 : **Common Error Fixes:**
 - **Empty dropdown in ADK UI:** Make sure you ran `adk web` from `~/adk-workshop` (the parent folder containing `trip_planner/`), NOT from inside `trip_planner/`.
-- **`404 NOT_FOUND` on `Publisher model ... gemini-3.x`:** Newer Gemini 3.x models on Vertex AI require `GOOGLE_CLOUD_LOCATION=global`. Either keep `model="gemini-2.5-flash"` in `trip_planner/agent.py` (works in `us-central1`), OR change `GOOGLE_CLOUD_LOCATION=global` in `trip_planner/.env` and restart `adk web`.
+- **`404 NOT_FOUND` on `Publisher model ...`:** Make sure `trip_planner/agent.py` uses **`gemini-3.8-flash`** AND `trip_planner/.env` has **`GOOGLE_CLOUD_LOCATION=global`** (and in terminal run `export GOOGLE_CLOUD_LOCATION="global"` before restarting `adk web`). Legacy `gemini-2.5-flash` is deprecated for new projects.
 
 <!-- ------------------------ -->
 ## Deploy Live to Google Cloud Run
@@ -599,11 +601,11 @@ cd ~/adk-workshop
 source .venv/bin/activate
 
 export GOOGLE_CLOUD_PROJECT=$(gcloud config get-value project)
-export GOOGLE_CLOUD_LOCATION="us-central1"
+export CLOUD_RUN_REGION="us-central1"
 export SERVICE_NAME="trip-planner-agent"
 export APP_NAME="trip_planner"
 
-echo "Deploying $APP_NAME to project $GOOGLE_CLOUD_PROJECT in $GOOGLE_CLOUD_LOCATION..."
+echo "Deploying $APP_NAME to project $GOOGLE_CLOUD_PROJECT in $CLOUD_RUN_REGION..."
 ```
 
 ### Step 2: Deploy with One Command (`adk deploy cloud_run`)
@@ -612,7 +614,7 @@ Run the following command:
 ```bash
 adk deploy cloud_run \
   --project=$GOOGLE_CLOUD_PROJECT \
-  --region=$GOOGLE_CLOUD_LOCATION \
+  --region=$CLOUD_RUN_REGION \
   --service_name=$SERVICE_NAME \
   --app_name=$APP_NAME \
   --with_ui \
@@ -657,7 +659,7 @@ When you no longer need the live URL, run:
 
 ```bash
 gcloud run services delete trip-planner-agent \
-  --region=$GOOGLE_CLOUD_LOCATION \
+  --region=$CLOUD_RUN_REGION \
   --quiet
 ```
 
@@ -672,7 +674,7 @@ Negative
 ## Congratulations & Next Steps
 Duration: 5
 
-**Congratulations!** You just claimed your Google Cloud credits, built a real **Multi-Agent AI Application** with custom Python tools + live Google Search using **Google ADK & Gemini 2.5 Flash**, tested it visually, and deployed it live to **Google Cloud Run**.
+**Congratulations!** You just claimed your Google Cloud credits, built a real **Multi-Agent AI Application** with custom Python tools + live Google Search using **Google ADK & Gemini 3.8 Flash**, tested it visually, and deployed it live to **Google Cloud Run**.
 
 ### Ideas to Extend Your Project
 Take your `trip_planner` project even further and add it to your GitHub portfolio:

@@ -90,7 +90,7 @@ def get_packing_checklist(climate: str, days: int, trip_type: str = "leisure") -
 # Specialist Sub-Agent: Dedicated to live web research using Google Search
 web_search_agent = Agent(
     name="web_search_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.8-flash",
     description="Searches the live web for real-time city weather, top attractions, restaurants, and local events.",
     instruction="""You are a live travel research specialist.
 Use the `google_search` tool to find accurate, up-to-date information about destinations,
@@ -102,7 +102,7 @@ Return concise, factual bullet points.""",
 # Root Orchestrator Agent: Combines custom Python tools + the Search Specialist Agent
 root_agent = Agent(
     name="trip_planner",
-    model="gemini-2.5-flash",
+    model="gemini-3.8-flash",
     description="A multi-agent AI trip planner with live web search, budget estimation, and packing assistance.",
     instruction="""You are TripGenie, an expert, friendly AI Trip Planner.
 

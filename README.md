@@ -11,7 +11,7 @@ Official hands-on Google Codelab (`claat`) repository for the live virtual works
 
 ## What You Will Build
 
-**TripGenie (`trip_planner`)** — a multi-agent AI trip planner built with **Google Agent Development Kit (ADK)** and **Gemini 2.5 Flash on Vertex AI**, deployed live to **Google Cloud Run** with an interactive web UI.
+**TripGenie (`trip_planner`)** — a multi-agent AI trip planner built with **Google Agent Development Kit (ADK)** and **Gemini 3.8 Flash on Vertex AI**, deployed live to **Google Cloud Run** with an interactive web UI.
 
 1. Claim **$5 Google Cloud Workshop Credits** (no credit card required).
 2. Open **Google Cloud Shell Editor** and enable Vertex AI + Cloud Run APIs.
