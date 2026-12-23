@@ -55,7 +55,7 @@
 <li>A modern web browser (Chrome recommended).</li>
 <li>Basic Python familiarity — <strong>no prior AI Agent or Google Cloud experience is required!</strong></li>
 </ul>
-<p>Positive : <strong>Zero Local Setup Needed!</strong> We will run everything inside <strong>Google Cloud Shell</strong> directly in your browser. You do not need to install Python, Docker, or <code>gcloud</code> on your laptop.</p>
+<p>Positive : <strong>Zero Local Setup Needed!</strong> We will build everything inside <strong>Google Cloud Shell Editor</strong> (a browser-based VS Code IDE built into Google Cloud). You do not need to install Python, Docker, or <code>gcloud</code> on your laptop.</p>
 
 
       </google-codelab-step>
@@ -151,15 +151,16 @@
 
       </google-codelab-step>
     
-      <google-codelab-step label="Set Up Google Cloud Shell &amp; Enable APIs" duration="10">
-        <p>Now let&#39;s launch <strong>Google Cloud Shell</strong> and prepare our Google Cloud project.</p>
-<h2 is-upgraded>Step 1: Open Google Cloud Shell</h2>
+      <google-codelab-step label="Open Cloud Shell Editor &amp; Enable APIs" duration="10">
+        <p>Now let&#39;s launch <strong>Google Cloud Shell Editor</strong> (VS Code right inside your browser) and prepare our Google Cloud project.</p>
+<h2 is-upgraded>Step 1: Open Google Cloud Shell Editor</h2>
 <ol type="1">
 <li>In the top-right toolbar of the Google Cloud Console, click the <strong>Activate Cloud Shell</strong> icon (<code>>_</code>).</li>
-<li>A terminal pane will open at the bottom of your browser. Wait ~15 seconds for it to provision.</li>
-<li>If a popup asks <strong>&#34;Authorize Cloud Shell&#34;</strong>, click <strong>Authorize</strong>.</li>
+<li>Wait ~15 seconds for Cloud Shell to provision. If a popup asks <strong>&#34;Authorize Cloud Shell&#34;</strong>, click <strong>Authorize</strong>.</li>
+<li>In the top-right toolbar of the Cloud Shell pane, click <strong>Open Editor</strong> (pencil icon) — and optionally click <strong>Open in new window</strong> for a full-screen IDE experience.</li>
+<li>Once Cloud Shell Editor opens, open the integrated terminal from the top menu: <strong>Terminal → New Terminal</strong> (or press <code>Ctrl + `</code>).</li>
 </ol>
-<p>Positive : <strong>Pro Tip:</strong> Click the <strong>Open Editor</strong> button (pencil icon) or <strong>Open in new window</strong> button at the top right of the Cloud Shell pane if you want a larger full-screen workspace.</p>
+<p>Positive : <strong>Why Cloud Shell Editor?</strong> You get a full VS Code file explorer on the left, a code editor with Python syntax highlighting in the middle, and an integrated terminal at the bottom — all pre-authenticated with your Google Cloud account!</p>
 <h2 is-upgraded>Step 2: Set Your Project &amp; Environment Variables</h2>
 <p>Run the following commands in your Cloud Shell terminal to verify your active project and save environment variables:</p>
 <pre><code language="language-bash" class="language-bash"># Check your active project ID
@@ -187,8 +188,8 @@ echo &#34;Location: $GOOGLE_CLOUD_LOCATION&#34;
   artifactregistry.googleapis.com
 </code></pre>
 <p>This usually takes <strong>30 to 60 seconds</strong>. Wait until you see <code>Operation ... finished successfully.</code></p>
-<h2 is-upgraded>Step 4: Create a Project Folder &amp; Python Virtual Environment</h2>
-<p>Let&#39;s create a clean workspace and install <strong>Google ADK (</strong></p>
+<h2 is-upgraded>Step 4: Create a Workspace Folder &amp; Install Google ADK</h2>
+<p>In the <strong>Cloud Shell Editor terminal</strong>, create your workspace folder, set up a Python virtual environment, and install <strong>Google ADK (</strong></p>
 <p><strong><code>google-adk</code></strong></p>
 <p><strong>)</strong>:</p>
 <pre><code language="language-bash" class="language-bash">mkdir -p ~/adk-workshop &amp;&amp; cd ~/adk-workshop
@@ -200,7 +201,15 @@ pip install google-adk
 <p>Verify that ADK is installed correctly:</p>
 <pre><code language="language-bash" class="language-bash">adk --version
 </code></pre>
-<p>Positive : <strong>Checkpoint!</strong> If <code>adk --version</code> prints a version number without errors, your Cloud Shell environment is 100% ready.</p>
+<p>Now open your <code>adk-workshop</code> folder in the Cloud Shell Editor Explorer:</p>
+<ol type="1">
+<li>Click <strong>File → Open Folder...</strong> in the top menu (or run <code>cloudshell workspace ~/adk-workshop</code> in the terminal).</li>
+<li>Select <strong><code>adk-workshop</code></strong> and click <strong>OK</strong>.</li>
+<li>Re-open the integrated terminal (<strong>Terminal → New Terminal</strong>) and reactivate your virtual environment: <pre><code language="language-bash" class="language-bash">source .venv/bin/activate
+</code></pre>
+</li>
+</ol>
+<p>Positive : <strong>Checkpoint!</strong> Your Cloud Shell Editor Explorer should now show the <code>adk-workshop</code> folder, and <code>adk --version</code> should print a version number without errors.</p>
 
 
       </google-codelab-step>
@@ -224,13 +233,15 @@ adk create trip_planner
 <li><strong>Enter Google Cloud project ID:</strong> Press <strong>Enter</strong> to accept your active project (or paste your Project ID).</li>
 <li><strong>Enter Google Cloud region:</strong> Press <strong>Enter</strong> to accept <strong><code>us-central1</code></strong>.</li>
 </ol>
-<h2 is-upgraded>Step 2: Inspect the Auto-Generated Files</h2>
-<p>Check what <code>adk create</code> generated for you automatically:</p>
-<pre><code language="language-bash" class="language-bash">ls -la trip_planner
-cat trip_planner/.env
-</code></pre>
-<p>You will see <code>__init__.py</code>, <code>agent.py</code>, and <code>.env</code> already wired up with <code>GOOGLE_GENAI_USE_VERTEXAI=1</code>, your Project ID, and <code>us-central1</code>!</p>
-<p>Positive : <strong>Quick Test (Optional):</strong> You can already chat with the starter agent right now by running <code>adk run trip_planner</code> and typing <code>exit</code> when done!</p>
+<h2 is-upgraded>Step 2: Inspect the Auto-Generated Files in Cloud Shell Editor</h2>
+<p>Look at the <strong>Explorer</strong> sidebar on the left side of <strong>Cloud Shell Editor</strong> — you will see the new <strong><code>trip_planner/</code></strong> folder automatically created with:</p>
+<ul>
+<li><code>trip_planner/__init__.py</code></li>
+<li><code>trip_planner/agent.py</code></li>
+<li><code>trip_planner/.env</code></li>
+</ul>
+<p>Click <strong><code>trip_planner/.env</code></strong> in the Explorer sidebar to verify it already contains <code>GOOGLE_GENAI_USE_VERTEXAI=1</code>, your Project ID, and <code>us-central1</code>!</p>
+<p>Positive : <strong>Quick Test (Optional):</strong> You can already chat with the starter agent right now by running <code>adk run trip_planner</code> in the terminal and typing <code>exit</code> when done!</p>
 <h2 is-upgraded>Step 3: Add Custom Python Tools to <code>trip_planner/agent.py</code></h2>
 <p>Now let&#39;s upgrade the generated <code>trip_planner/agent.py</code> by giving our agent two real Python tools:</p>
 <ol type="1">
@@ -238,9 +249,11 @@ cat trip_planner/.env
 <li><code>get_packing_checklist</code> — Generates a tailored packing list based on climate and trip style.</li>
 </ol>
 <p>Notice how <strong>type hints</strong> and <strong>clear docstrings</strong> tell Gemini <em>when</em> and <em>how</em> to call each Python function!</p>
-<p>Open <code>trip_planner/agent.py</code> in Cloud Shell Editor (or update it directly from the terminal):</p>
-<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; trip_planner/agent.py
-from google.adk.agents import LlmAgent
+<ol type="1">
+<li>In the left <strong>Explorer</strong> sidebar of Cloud Shell Editor, click <strong><code>trip_planner/agent.py</code></strong>.</li>
+<li>Select all existing code (<code>Ctrl + A</code> / <code>Cmd + A</code>) and replace it with the following Python code:</li>
+</ol>
+<pre><code language="language-python" class="language-python">from google.adk.agents import LlmAgent
 
 
 def estimate_trip_budget(
@@ -341,8 +354,10 @@ Follow these rules:
 &#34;&#34;&#34;,
     tools=[estimate_trip_budget, get_packing_checklist],
 )
-EOF
 </code></pre>
+<ol type="1" start="3">
+<li>Press <strong><code>Ctrl + S</code></strong> (Windows/Linux) or <strong><code>Cmd + S</code></strong> (Mac) to save <code>trip_planner/agent.py</code>.</li>
+</ol>
 <p>Positive : <strong>How ADK Works Under the Hood:</strong> You did not write any JSON schemas! ADK automatically inspects the Python function signature, type annotations (<code>str</code>, <code>int</code>), and docstring of <code>estimate_trip_budget</code> and <code>get_packing_checklist</code> and exposes them to Gemini as structured function tools.</p>
 
 
@@ -359,10 +374,12 @@ EOF
 <li>Wrap <code>web_search_agent</code> inside <code>AgentTool(agent=web_search_agent)</code>.</li>
 <li>Give that <code>AgentTool</code> to our <strong><code>root_agent</code></strong><strong> (</strong><strong><code>trip_planner</code></strong><strong>)</strong> alongside our custom Python tools!</li>
 </ol>
-<h2 is-upgraded>Update <code>trip_planner/agent.py</code></h2>
-<p>Run the following command to upgrade your agent into a <strong>Multi-Agent System</strong>:</p>
-<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; trip_planner/agent.py
-from google.adk.agents import LlmAgent
+<h2 is-upgraded>Step 1: Update <code>trip_planner/agent.py</code> in Cloud Shell Editor</h2>
+<ol type="1">
+<li>Open <strong><code>trip_planner/agent.py</code></strong> in Cloud Shell Editor.</li>
+<li>Select all (<code>Ctrl + A</code> / <code>Cmd + A</code>) and replace it with the upgraded <strong>Multi-Agent</strong> Python code below:</li>
+</ol>
+<pre><code language="language-python" class="language-python">from google.adk.agents import LlmAgent
 from google.adk.tools import google_search
 from google.adk.tools.agent_tool import AgentTool
 
@@ -487,13 +504,18 @@ When a user asks to plan a complete trip:
         get_packing_checklist,
     ],
 )
-EOF
 </code></pre>
-<h2 is-upgraded>Add <code>requirements.txt</code> for Cloud Deployment</h2>
-<p>Create a <code>requirements.txt</code> inside <code>trip_planner/</code> so Cloud Run knows which packages to install:</p>
-<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; trip_planner/requirements.txt
-google-adk&gt;=1.0.0
-EOF
+<ol type="1" start="3">
+<li>Press <strong><code>Ctrl + S</code></strong> (<code>Cmd + S</code> on Mac) to save the file.</li>
+</ol>
+<h2 is-upgraded>Step 2: Add <code>requirements.txt</code> for Cloud Deployment</h2>
+<p>Cloud Run uses <code>requirements.txt</code> to know which Python packages to install inside the container:</p>
+<ol type="1">
+<li>In the Cloud Shell Editor <strong>Explorer</strong> sidebar, right-click the <strong><code>trip_planner</code></strong> folder and click <strong>New File</strong>.</li>
+<li>Name the file <strong><code>requirements.txt</code></strong>.</li>
+<li>Paste the following line and save (<code>Ctrl + S</code> / <code>Cmd + S</code>):</li>
+</ol>
+<pre><code language="language-text" class="language-text">google-adk&gt;=1.0.0
 </code></pre>
 <p>Positive : <strong>Why </strong></p>
 <p><strong><code>AgentTool</code></strong></p>
@@ -513,9 +535,9 @@ adk web --port 8080
 <p>You should see output like:</p>
 <pre><code language="language-text" class="language-text">INFO:     Uvicorn running on http://127.0.0.1:8080 (Press CTRL+C to quit)
 </code></pre>
-<h2 is-upgraded>Step 2: Open Cloud Shell Web Preview</h2>
+<h2 is-upgraded>Step 2: Open Web Preview in Cloud Shell Editor</h2>
 <ol type="1">
-<li>Look at the top-right toolbar of your <strong>Cloud Shell</strong> window.</li>
+<li>Look at the top-right toolbar of <strong>Cloud Shell Editor</strong>.</li>
 <li>Click the <strong>Web Preview</strong> icon (a square with an eye / arrow icon).</li>
 <li>Click <strong>Preview on port 8080</strong>.</li>
 <li>A new browser tab will open showing the <strong>ADK Dev UI</strong>!</li>
