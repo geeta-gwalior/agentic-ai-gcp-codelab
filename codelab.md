@@ -537,8 +537,10 @@ Make sure you are in the **parent directory** (`~/adk-workshop`, NOT inside `tri
 ```bash
 cd ~/adk-workshop
 source .venv/bin/activate
-adk web --port 8080
+adk web --port 8080 --allow_origins="regex:https://.*\.cloudshell\.dev"
 ```
+
+*(Why `--allow_origins`? Cloud Shell Web Preview proxies your app through a `*.cloudshell.dev` URL. Without this flag, newer versions of ADK block the UI JavaScript files with `403 Forbidden`.)*
 
 You should see output like:
 ```text
@@ -612,6 +614,7 @@ adk deploy cloud_run \
   --service_name=$SERVICE_NAME \
   --app_name=$APP_NAME \
   --with_ui \
+  --allow_origins="regex:https://.*\.run\.app" \
   ./trip_planner
 ```
 

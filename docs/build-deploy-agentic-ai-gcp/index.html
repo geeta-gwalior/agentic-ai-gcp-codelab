@@ -530,8 +530,15 @@ When a user asks to plan a complete trip:
 <p>Make sure you are in the <strong>parent directory</strong> (<code>~/adk-workshop</code>, NOT inside <code>trip_planner/</code>):</p>
 <pre><code language="language-bash" class="language-bash">cd ~/adk-workshop
 source .venv/bin/activate
-adk web --port 8080
+adk web --port 8080 --allow_origins=&#34;regex:https://.*\.cloudshell\.dev&#34;
 </code></pre>
+<p><em>(Why </em></p>
+<p><em><code>--allow_origins</code></em></p>
+<p><em>? Cloud Shell Web Preview proxies your app through a </em></p>
+<p><em><code>*.cloudshell.dev</code></em></p>
+<p><em> URL. Without this flag, newer versions of ADK block the UI JavaScript files with </em></p>
+<p><em><code>403 Forbidden</code></em></p>
+<p><em>.)</em></p>
 <p>You should see output like:</p>
 <pre><code language="language-text" class="language-text">INFO:     Uvicorn running on http://127.0.0.1:8080 (Press CTRL+C to quit)
 </code></pre>
@@ -591,6 +598,7 @@ echo &#34;Deploying $APP_NAME to project $GOOGLE_CLOUD_PROJECT in $GOOGLE_CLOUD_
   --service_name=$SERVICE_NAME \
   --app_name=$APP_NAME \
   --with_ui \
+  --allow_origins=&#34;regex:https://.*\.run\.app&#34; \
   ./trip_planner
 </code></pre>
 <h2 is-upgraded>Step 3: Allow Public Access When Prompted</h2>
