@@ -253,7 +253,7 @@ adk create trip_planner
 <li>In the left <strong>Explorer</strong> sidebar of Cloud Shell Editor, click <strong><code>trip_planner/agent.py</code></strong>.</li>
 <li>Select all existing code (<code>Ctrl + A</code> / <code>Cmd + A</code>) and replace it with the following Python code:</li>
 </ol>
-<pre><code language="language-python" class="language-python">from google.adk.agents import LlmAgent
+<pre><code language="language-python" class="language-python">from google.adk.agents.llm_agent import Agent
 
 
 def estimate_trip_budget(
@@ -340,7 +340,7 @@ def get_packing_checklist(climate: str, days: int, trip_type: str = &#34;leisure
     }
 
 
-root_agent = LlmAgent(
+root_agent = Agent(
     name=&#34;trip_planner&#34;,
     model=&#34;gemini-2.5-flash&#34;,
     description=&#34;A helpful AI trip planner that plans trips, estimates budgets, and prepares packing lists.&#34;,
@@ -379,7 +379,7 @@ Follow these rules:
 <li>Open <strong><code>trip_planner/agent.py</code></strong> in Cloud Shell Editor.</li>
 <li>Select all (<code>Ctrl + A</code> / <code>Cmd + A</code>) and replace it with the upgraded <strong>Multi-Agent</strong> Python code below:</li>
 </ol>
-<pre><code language="language-python" class="language-python">from google.adk.agents import LlmAgent
+<pre><code language="language-python" class="language-python">from google.adk.agents.llm_agent import Agent
 from google.adk.tools import google_search
 from google.adk.tools.agent_tool import AgentTool
 
@@ -469,7 +469,7 @@ def get_packing_checklist(climate: str, days: int, trip_type: str = &#34;leisure
 
 
 # Specialist Sub-Agent: Dedicated to live web research using Google Search
-web_search_agent = LlmAgent(
+web_search_agent = Agent(
     name=&#34;web_search_agent&#34;,
     model=&#34;gemini-2.5-flash&#34;,
     description=&#34;Searches the live web for real-time city weather, top attractions, restaurants, and local events.&#34;,
@@ -481,7 +481,7 @@ Return concise, factual bullet points.&#34;&#34;&#34;,
 )
 
 # Root Orchestrator Agent: Combines custom Python tools + the Search Specialist Agent
-root_agent = LlmAgent(
+root_agent = Agent(
     name=&#34;trip_planner&#34;,
     model=&#34;gemini-2.5-flash&#34;,
     description=&#34;A multi-agent AI trip planner with live web search, budget estimation, and packing assistance.&#34;,

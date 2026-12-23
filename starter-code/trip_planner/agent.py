@@ -1,4 +1,4 @@
-from google.adk.agents import LlmAgent
+from google.adk.agents.llm_agent import Agent
 from google.adk.tools import google_search
 from google.adk.tools.agent_tool import AgentTool
 
@@ -88,7 +88,7 @@ def get_packing_checklist(climate: str, days: int, trip_type: str = "leisure") -
 
 
 # Specialist Sub-Agent: Dedicated to live web research using Google Search
-web_search_agent = LlmAgent(
+web_search_agent = Agent(
     name="web_search_agent",
     model="gemini-2.5-flash",
     description="Searches the live web for real-time city weather, top attractions, restaurants, and local events.",
@@ -100,7 +100,7 @@ Return concise, factual bullet points.""",
 )
 
 # Root Orchestrator Agent: Combines custom Python tools + the Search Specialist Agent
-root_agent = LlmAgent(
+root_agent = Agent(
     name="trip_planner",
     model="gemini-2.5-flash",
     description="A multi-agent AI trip planner with live web search, budget estimation, and packing assistance.",
