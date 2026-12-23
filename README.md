@@ -5,13 +5,13 @@ Official hands-on Google Codelab (`claat`) repository for the live virtual works
 - **Event Page:** [luma.com/yqdyuj4j](https://luma.com/yqdyuj4j)
 - **Interactive Codelab (GitHub Pages):** `https://geeta-gwalior.github.io/agentic-ai-gcp-codelab/`
 - **Codelab Source:** [`codelab.md`](./codelab.md)
-- **Complete Reference Code:** [`starter-code/city_concierge/`](./starter-code/city_concierge/)
+- **Complete Reference Code:** [`starter-code/trip_planner/`](./starter-code/trip_planner/)
 
 ---
 
 ## What You Will Build
 
-**TripGenie (`city_concierge`)** — a multi-agent AI travel & city concierge built with **Google Agent Development Kit (ADK)** and **Gemini 2.5 Flash on Vertex AI**, deployed live to **Google Cloud Run** with an interactive web UI.
+**TripGenie (`trip_planner`)** — a multi-agent AI trip planner built with **Google Agent Development Kit (ADK)** and **Gemini 2.5 Flash on Vertex AI**, deployed live to **Google Cloud Run** with an interactive web UI.
 
 1. Claim **$5 Google Cloud Workshop Credits** (no credit card required).
 2. Configure **Google Cloud Shell** and enable Vertex AI + Cloud Run APIs.

@@ -101,10 +101,10 @@ Return concise, factual bullet points.""",
 
 # Root Orchestrator Agent: Combines custom Python tools + the Search Specialist Agent
 root_agent = LlmAgent(
-    name="city_concierge",
+    name="trip_planner",
     model="gemini-2.5-flash",
-    description="A multi-agent AI travel and city concierge with live web search, budget estimation, and packing assistance.",
-    instruction="""You are TripGenie, an expert, friendly AI Travel & City Concierge.
+    description="A multi-agent AI trip planner with live web search, budget estimation, and packing assistance.",
+    instruction="""You are TripGenie, an expert, friendly AI Trip Planner.
 
 You have three powerful capabilities:
 1. `web_search_agent`: Use this to look up real-time weather, top attractions, food spots, or current events in any city.

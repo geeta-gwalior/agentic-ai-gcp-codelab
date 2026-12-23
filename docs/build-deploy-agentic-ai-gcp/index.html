@@ -33,8 +33,8 @@
 <p>In the next ~2 hours, we will move beyond theory and build a real, production-ready <strong>Agentic AI Application</strong> from scratch and deploy it live on <strong>Google Cloud Run</strong>.</p>
 <h2 is-upgraded>What You Will Build</h2>
 <p>You will build <strong>TripGenie (</strong></p>
-<p><strong><code>city_concierge</code></strong></p>
-<p><strong>)</strong> — a <strong>Multi-Agent AI Travel &amp; City Concierge</strong> powered by <strong>Google Agent Development Kit (ADK)</strong> and <strong>Gemini 2.5 Flash on Vertex AI</strong>:</p>
+<p><strong><code>trip_planner</code></strong></p>
+<p><strong>)</strong> — a <strong>Multi-Agent AI Trip Planner</strong> powered by <strong>Google Agent Development Kit (ADK)</strong> and <strong>Gemini 2.5 Flash on Vertex AI</strong>:</p>
 <ul>
 <li><strong>Custom Python Tools</strong> — Calculate trip budgets and generate smart packing checklists using Python functions.</li>
 <li><strong>Live Google Search Agent (</strong><strong><code>AgentTool</code></strong><strong>)</strong> — A dedicated specialist sub-agent grounded in real-time Google Search for up-to-date attractions, weather, and local tips.</li>
@@ -129,7 +129,7 @@
 </table>
 <h2 is-upgraded>Our Multi-Agent Architecture</h2>
 <pre><code language="language-text" class="language-text">                       ┌──────────────────────────────────┐
-      User Prompt ───▶ │   Root Agent: city_concierge     │
+      User Prompt ───▶ │   Root Agent: trip_planner     │
                        │     (Gemini 2.5 Flash / ADK)     │
                        └───────────┬──────────────────────┘
                                    │
@@ -215,7 +215,7 @@ pip install google-adk
 <h2 is-upgraded>Step 1: Scaffold the Agent Using <code>adk create</code></h2>
 <p>Make sure you are inside <code>~/adk-workshop</code> with your <code>.venv</code> activated, then run:</p>
 <pre><code language="language-bash" class="language-bash">cd ~/adk-workshop
-adk create city_concierge
+adk create trip_planner
 </code></pre>
 <p>Follow the interactive prompts in your terminal:</p>
 <ol type="1">
@@ -226,20 +226,20 @@ adk create city_concierge
 </ol>
 <h2 is-upgraded>Step 2: Inspect the Auto-Generated Files</h2>
 <p>Check what <code>adk create</code> generated for you automatically:</p>
-<pre><code language="language-bash" class="language-bash">ls -la city_concierge
-cat city_concierge/.env
+<pre><code language="language-bash" class="language-bash">ls -la trip_planner
+cat trip_planner/.env
 </code></pre>
 <p>You will see <code>__init__.py</code>, <code>agent.py</code>, and <code>.env</code> already wired up with <code>GOOGLE_GENAI_USE_VERTEXAI=1</code>, your Project ID, and <code>us-central1</code>!</p>
-<p>Positive : <strong>Quick Test (Optional):</strong> You can already chat with the starter agent right now by running <code>adk run city_concierge</code> and typing <code>exit</code> when done!</p>
-<h2 is-upgraded>Step 3: Add Custom Python Tools to <code>city_concierge/agent.py</code></h2>
-<p>Now let&#39;s upgrade the generated <code>city_concierge/agent.py</code> by giving our agent two real Python tools:</p>
+<p>Positive : <strong>Quick Test (Optional):</strong> You can already chat with the starter agent right now by running <code>adk run trip_planner</code> and typing <code>exit</code> when done!</p>
+<h2 is-upgraded>Step 3: Add Custom Python Tools to <code>trip_planner/agent.py</code></h2>
+<p>Now let&#39;s upgrade the generated <code>trip_planner/agent.py</code> by giving our agent two real Python tools:</p>
 <ol type="1">
 <li><code>estimate_trip_budget</code> — Calculates a realistic trip budget breakdown (stay, food, local transport, activities).</li>
 <li><code>get_packing_checklist</code> — Generates a tailored packing list based on climate and trip style.</li>
 </ol>
 <p>Notice how <strong>type hints</strong> and <strong>clear docstrings</strong> tell Gemini <em>when</em> and <em>how</em> to call each Python function!</p>
-<p>Open <code>city_concierge/agent.py</code> in Cloud Shell Editor (or update it directly from the terminal):</p>
-<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; city_concierge/agent.py
+<p>Open <code>trip_planner/agent.py</code> in Cloud Shell Editor (or update it directly from the terminal):</p>
+<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; trip_planner/agent.py
 from google.adk.agents import LlmAgent
 
 
@@ -328,10 +328,10 @@ def get_packing_checklist(climate: str, days: int, trip_type: str = &#34;leisure
 
 
 root_agent = LlmAgent(
-    name=&#34;city_concierge&#34;,
+    name=&#34;trip_planner&#34;,
     model=&#34;gemini-2.5-flash&#34;,
-    description=&#34;A helpful AI travel and city concierge that plans trips, estimates budgets, and prepares packing lists.&#34;,
-    instruction=&#34;&#34;&#34;You are TripGenie, a friendly, concise, and practical AI Travel &amp; City Concierge.
+    description=&#34;A helpful AI trip planner that plans trips, estimates budgets, and prepares packing lists.&#34;,
+    instruction=&#34;&#34;&#34;You are TripGenie, a friendly, concise, and practical AI Trip Planner.
 
 Follow these rules:
 1. When the user asks about trip costs or budgets, ALWAYS call `estimate_trip_budget`.
@@ -357,11 +357,11 @@ EOF
 <ol type="1">
 <li>Create a specialist <strong><code>web_search_agent</code></strong> whose only job is live web research using <code>google_search</code>.</li>
 <li>Wrap <code>web_search_agent</code> inside <code>AgentTool(agent=web_search_agent)</code>.</li>
-<li>Give that <code>AgentTool</code> to our <strong><code>root_agent</code></strong><strong> (</strong><strong><code>city_concierge</code></strong><strong>)</strong> alongside our custom Python tools!</li>
+<li>Give that <code>AgentTool</code> to our <strong><code>root_agent</code></strong><strong> (</strong><strong><code>trip_planner</code></strong><strong>)</strong> alongside our custom Python tools!</li>
 </ol>
-<h2 is-upgraded>Update <code>city_concierge/agent.py</code></h2>
+<h2 is-upgraded>Update <code>trip_planner/agent.py</code></h2>
 <p>Run the following command to upgrade your agent into a <strong>Multi-Agent System</strong>:</p>
-<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; city_concierge/agent.py
+<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; trip_planner/agent.py
 from google.adk.agents import LlmAgent
 from google.adk.tools import google_search
 from google.adk.tools.agent_tool import AgentTool
@@ -465,10 +465,10 @@ Return concise, factual bullet points.&#34;&#34;&#34;,
 
 # Root Orchestrator Agent: Combines custom Python tools + the Search Specialist Agent
 root_agent = LlmAgent(
-    name=&#34;city_concierge&#34;,
+    name=&#34;trip_planner&#34;,
     model=&#34;gemini-2.5-flash&#34;,
-    description=&#34;A multi-agent AI travel and city concierge with live web search, budget estimation, and packing assistance.&#34;,
-    instruction=&#34;&#34;&#34;You are TripGenie, an expert, friendly AI Travel &amp; City Concierge.
+    description=&#34;A multi-agent AI trip planner with live web search, budget estimation, and packing assistance.&#34;,
+    instruction=&#34;&#34;&#34;You are TripGenie, an expert, friendly AI Trip Planner.
 
 You have three powerful capabilities:
 1. `web_search_agent`: Use this to look up real-time weather, top attractions, food spots, or current events in any city.
@@ -490,8 +490,8 @@ When a user asks to plan a complete trip:
 EOF
 </code></pre>
 <h2 is-upgraded>Add <code>requirements.txt</code> for Cloud Deployment</h2>
-<p>Create a <code>requirements.txt</code> inside <code>city_concierge/</code> so Cloud Run knows which packages to install:</p>
-<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; city_concierge/requirements.txt
+<p>Create a <code>requirements.txt</code> inside <code>trip_planner/</code> so Cloud Run knows which packages to install:</p>
+<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; trip_planner/requirements.txt
 google-adk&gt;=1.0.0
 EOF
 </code></pre>
@@ -505,7 +505,7 @@ EOF
       <google-codelab-step label="Test &amp; Inspect Locally with ADK Web UI" duration="15">
         <p>Before deploying to the cloud, let&#39;s test our multi-agent app interactively inside Cloud Shell using ADK&#39;s built-in visual debugger: <strong><code>adk web</code></strong>.</p>
 <h2 is-upgraded>Step 1: Launch the ADK Web Server</h2>
-<p>Make sure you are in the <strong>parent directory</strong> (<code>~/adk-workshop</code>, NOT inside <code>city_concierge/</code>):</p>
+<p>Make sure you are in the <strong>parent directory</strong> (<code>~/adk-workshop</code>, NOT inside <code>trip_planner/</code>):</p>
 <pre><code language="language-bash" class="language-bash">cd ~/adk-workshop
 source .venv/bin/activate
 adk web --port 8080
@@ -522,7 +522,7 @@ adk web --port 8080
 </ol>
 <h2 is-upgraded>Step 3: Chat with Your Multi-Agent App</h2>
 <ol type="1">
-<li>In the top-left dropdown of the ADK Dev UI, select <strong><code>city_concierge</code></strong>.</li>
+<li>In the top-left dropdown of the ADK Dev UI, select <strong><code>trip_planner</code></strong>.</li>
 <li>Try these three prompts one by one and watch the magic happen:</li>
 </ol>
 <p><strong>Prompt 1 — Custom Python Tool:</strong></p>
@@ -542,7 +542,7 @@ adk web --port 8080
 </ul>
 <h2 is-upgraded>Step 5: Stop the Local Server</h2>
 <p>Once you&#39;ve verified everything works, return to your Cloud Shell terminal and press <strong><code>Ctrl + C</code></strong> to stop <code>adk web</code>.</p>
-<p>Negative : <strong>Common Error Fix:</strong> If <code>adk web</code> shows an empty dropdown, make sure you ran <code>adk web</code> from <code>~/adk-workshop</code> (the parent folder containing <code>city_concierge/</code>), NOT from inside <code>city_concierge/</code>.</p>
+<p>Negative : <strong>Common Error Fix:</strong> If <code>adk web</code> shows an empty dropdown, make sure you ran <code>adk web</code> from <code>~/adk-workshop</code> (the parent folder containing <code>trip_planner/</code>), NOT from inside <code>trip_planner/</code>.</p>
 
 
       </google-codelab-step>
@@ -556,8 +556,8 @@ source .venv/bin/activate
 
 export GOOGLE_CLOUD_PROJECT=$(gcloud config get-value project)
 export GOOGLE_CLOUD_LOCATION=&#34;us-central1&#34;
-export SERVICE_NAME=&#34;city-concierge-agent&#34;
-export APP_NAME=&#34;city_concierge&#34;
+export SERVICE_NAME=&#34;trip-planner-agent&#34;
+export APP_NAME=&#34;trip_planner&#34;
 
 echo &#34;Deploying $APP_NAME to project $GOOGLE_CLOUD_PROJECT in $GOOGLE_CLOUD_LOCATION...&#34;
 </code></pre>
@@ -569,28 +569,28 @@ echo &#34;Deploying $APP_NAME to project $GOOGLE_CLOUD_PROJECT in $GOOGLE_CLOUD_
   --service_name=$SERVICE_NAME \
   --app_name=$APP_NAME \
   --with_ui \
-  ./city_concierge
+  ./trip_planner
 </code></pre>
 <h2 is-upgraded>Step 3: Allow Public Access When Prompted</h2>
 <p>During deployment (which takes ~2–3 minutes), Cloud Run will build a container image automatically using Cloud Build and may ask:</p>
-<pre><code language="language-text" class="language-text">Allow unauthenticated invocations to [city-concierge-agent] (y/N)?
+<pre><code language="language-text" class="language-text">Allow unauthenticated invocations to [trip-planner-agent] (y/N)?
 </code></pre>
 <p>Type <strong><code>y</code></strong> and press <strong>Enter</strong> so you can open your live Agent UI directly in your browser!</p>
 <p>Positive : <strong>What just happened behind the scenes? </strong><code>adk deploy cloud_run --with_ui</code> automatically generated a production Dockerfile, built the container in Cloud Build, pushed it to Artifact Registry, provisioned a Cloud Run service with the ADK Web UI enabled, and gave you a secure HTTPS endpoint!</p>
 <h2 is-upgraded>Step 4: Test Your Live Production Agent!</h2>
 <p>When the command completes, you will see a live URL like:</p>
-<pre><code language="language-text" class="language-text">Service URL: https://city-concierge-agent-xxxxxxxxxx-uc.a.run.app
+<pre><code language="language-text" class="language-text">Service URL: https://trip-planner-agent-xxxxxxxxxx-uc.a.run.app
 </code></pre>
 <ol type="1">
 <li><strong>Click the Service URL</strong> to open your live deployed AI Agent in a new browser tab.</li>
-<li>Select <strong><code>city_concierge</code></strong> in the top-left dropdown.</li>
+<li>Select <strong><code>trip_planner</code></strong> in the top-left dropdown.</li>
 <li>Ask it to plan your dream weekend getaway!</li>
 <li><strong>Share your live URL</strong> in the Google Meet chat so everyone can see what you built!</li>
 </ol>
 <h2 is-upgraded>Step 5: Verify in Google Cloud Console (Optional)</h2>
 <ol type="1">
 <li>In the Google Cloud Console, search for <strong>Cloud Run</strong> in the top search bar.</li>
-<li>Click <strong><code>city-concierge-agent</code></strong>.</li>
+<li>Click <strong><code>trip-planner-agent</code></strong>.</li>
 <li>Explore the <strong>Metrics</strong>, <strong>Logs</strong>, and <strong>Revisions</strong> tabs — you now have a real, observable, serverless AI agent running in production on Google Cloud.</li>
 </ol>
 
@@ -601,7 +601,7 @@ echo &#34;Deploying $APP_NAME to project $GOOGLE_CLOUD_PROJECT in $GOOGLE_CLOUD_
         <p>Cloud Run automatically <strong>scales to zero</strong> when nobody is calling your URL, so an idle service costs practically nothing. However, good cloud engineering means cleaning up workshop resources when you&#39;re done experimenting!</p>
 <h2 is-upgraded>Delete the Cloud Run Service (When You&#39;re Done)</h2>
 <p>When you no longer need the live URL, run:</p>
-<pre><code language="language-bash" class="language-bash">gcloud run services delete city-concierge-agent \
+<pre><code language="language-bash" class="language-bash">gcloud run services delete trip-planner-agent \
   --region=$GOOGLE_CLOUD_LOCATION \
   --quiet
 </code></pre>
@@ -618,7 +618,7 @@ echo &#34;Deploying $APP_NAME to project $GOOGLE_CLOUD_PROJECT in $GOOGLE_CLOUD_
       <google-codelab-step label="Congratulations &amp; Next Steps" duration="5">
         <p><strong>Congratulations!</strong> You just claimed your Google Cloud credits, built a real <strong>Multi-Agent AI Application</strong> with custom Python tools + live Google Search using <strong>Google ADK &amp; Gemini 2.5 Flash</strong>, tested it visually, and deployed it live to <strong>Google Cloud Run</strong>.</p>
 <h2 is-upgraded>Ideas to Extend Your Project</h2>
-<p>Take your <code>city_concierge</code> project even further and add it to your GitHub portfolio:</p>
+<p>Take your <code>trip_planner</code> project even further and add it to your GitHub portfolio:</p>
 <ul>
 <li><strong>Add a Real Weather / Flights API:</strong> Replace mock estimates with live currency conversion or Open-Meteo weather API calls inside your Python tool.</li>
 <li><strong>Connect an MCP Server:</strong> Plug in Model Context Protocol (MCP) tools (e.g., Google Maps, Notion, or BigQuery) directly into your ADK agent.</li>
