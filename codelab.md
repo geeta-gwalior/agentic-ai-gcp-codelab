@@ -203,47 +203,46 @@ Positive
 ## Build Your First Agent with Custom Tools
 Duration: 15
 
-In Google ADK, every agent lives in a Python package folder containing:
+Instead of creating boilerplate files manually, Google ADK includes a built-in scaffolding command — **`adk create`** — that automatically generates the entire agent package for you:
 - `__init__.py` — Exports the agent module.
-- `agent.py` — Defines `root_agent` and its tools.
-- `.env` — Stores environment configuration (Vertex AI mode, Project ID, Region).
+- `agent.py` — Starter template defining `root_agent`.
+- `.env` — Automatically configured with your Vertex AI Project ID and Region.
 
-### Step 1: Create the Agent Directory Structure
+### Step 1: Scaffold the Agent Using `adk create`
 Make sure you are inside `~/adk-workshop` with your `.venv` activated, then run:
 
 ```bash
 cd ~/adk-workshop
-mkdir -p city_concierge
+adk create city_concierge
 ```
 
-### Step 2: Create the `.env` Configuration File
-Run this command to write your `.env` file automatically using your active project ID:
+Follow the interactive prompts in your terminal:
+1. **Choose a model for the root agent:** Select **`gemini-2.5-flash`** (Option `1`).
+2. **Choose a backend:** Select **`Vertex AI`** (Option `2` — this uses your $5 Google Cloud credits, no API key needed!).
+3. **Enter Google Cloud project ID:** Press **Enter** to accept your active project (or paste your Project ID).
+4. **Enter Google Cloud region:** Press **Enter** to accept **`us-central1`**.
+
+### Step 2: Inspect the Auto-Generated Files
+Check what `adk create` generated for you automatically:
 
 ```bash
-cat <<EOF > city_concierge/.env
-GOOGLE_GENAI_USE_VERTEXAI=TRUE
-GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT}
-GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION}
-EOF
-
+ls -la city_concierge
 cat city_concierge/.env
 ```
 
-Confirm that `GOOGLE_CLOUD_PROJECT=` has your real Project ID (not blank!).
+You will see `__init__.py`, `agent.py`, and `.env` already wired up with `GOOGLE_GENAI_USE_VERTEXAI=1`, your Project ID, and `us-central1`!
 
-### Step 3: Create `city_concierge/__init__.py`
-```bash
-cat <<'EOF' > city_concierge/__init__.py
-from . import agent
-EOF
-```
+Positive
+: **Quick Test (Optional):** You can already chat with the starter agent right now by running `adk run city_concierge` and typing `exit` when done!
 
-### Step 4: Write `city_concierge/agent.py` (Single Agent + Custom Python Tools)
-Let's give our agent two real Python tools:
+### Step 3: Add Custom Python Tools to `city_concierge/agent.py`
+Now let's upgrade the generated `city_concierge/agent.py` by giving our agent two real Python tools:
 1. `estimate_trip_budget` — Calculates a realistic trip budget breakdown (stay, food, local transport, activities).
 2. `get_packing_checklist` — Generates a tailored packing list based on climate and trip style.
 
 Notice how **type hints** and **clear docstrings** tell Gemini *when* and *how* to call each Python function!
+
+Open `city_concierge/agent.py` in Cloud Shell Editor (or update it directly from the terminal):
 
 ```bash
 cat <<'EOF' > city_concierge/agent.py

@@ -206,40 +206,39 @@ pip install google-adk
       </google-codelab-step>
     
       <google-codelab-step label="Build Your First Agent with Custom Tools" duration="15">
-        <p>In Google ADK, every agent lives in a Python package folder containing:</p>
+        <p>Instead of creating boilerplate files manually, Google ADK includes a built-in scaffolding command — <strong><code>adk create</code></strong> — that automatically generates the entire agent package for you:</p>
 <ul>
 <li><code>__init__.py</code> — Exports the agent module.</li>
-<li><code>agent.py</code> — Defines <code>root_agent</code> and its tools.</li>
-<li><code>.env</code> — Stores environment configuration (Vertex AI mode, Project ID, Region).</li>
+<li><code>agent.py</code> — Starter template defining <code>root_agent</code>.</li>
+<li><code>.env</code> — Automatically configured with your Vertex AI Project ID and Region.</li>
 </ul>
-<h2 is-upgraded>Step 1: Create the Agent Directory Structure</h2>
+<h2 is-upgraded>Step 1: Scaffold the Agent Using <code>adk create</code></h2>
 <p>Make sure you are inside <code>~/adk-workshop</code> with your <code>.venv</code> activated, then run:</p>
 <pre><code language="language-bash" class="language-bash">cd ~/adk-workshop
-mkdir -p city_concierge
+adk create city_concierge
 </code></pre>
-<h2 is-upgraded>Step 2: Create the <code>.env</code> Configuration File</h2>
-<p>Run this command to write your <code>.env</code> file automatically using your active project ID:</p>
-<pre><code language="language-bash" class="language-bash">cat &lt;&lt;EOF &gt; city_concierge/.env
-GOOGLE_GENAI_USE_VERTEXAI=TRUE
-GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT}
-GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION}
-EOF
-
+<p>Follow the interactive prompts in your terminal:</p>
+<ol type="1">
+<li><strong>Choose a model for the root agent:</strong> Select <strong><code>gemini-2.5-flash</code></strong> (Option <code>1</code>).</li>
+<li><strong>Choose a backend:</strong> Select <strong><code>Vertex AI</code></strong> (Option <code>2</code> — this uses your $5 Google Cloud credits, no API key needed!).</li>
+<li><strong>Enter Google Cloud project ID:</strong> Press <strong>Enter</strong> to accept your active project (or paste your Project ID).</li>
+<li><strong>Enter Google Cloud region:</strong> Press <strong>Enter</strong> to accept <strong><code>us-central1</code></strong>.</li>
+</ol>
+<h2 is-upgraded>Step 2: Inspect the Auto-Generated Files</h2>
+<p>Check what <code>adk create</code> generated for you automatically:</p>
+<pre><code language="language-bash" class="language-bash">ls -la city_concierge
 cat city_concierge/.env
 </code></pre>
-<p>Confirm that <code>GOOGLE_CLOUD_PROJECT=</code> has your real Project ID (not blank!).</p>
-<h2 is-upgraded>Step 3: Create <code>city_concierge/__init__.py</code></h2>
-<pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; city_concierge/__init__.py
-from . import agent
-EOF
-</code></pre>
-<h2 is-upgraded>Step 4: Write <code>city_concierge/agent.py</code> (Single Agent + Custom Python Tools)</h2>
-<p>Let&#39;s give our agent two real Python tools:</p>
+<p>You will see <code>__init__.py</code>, <code>agent.py</code>, and <code>.env</code> already wired up with <code>GOOGLE_GENAI_USE_VERTEXAI=1</code>, your Project ID, and <code>us-central1</code>!</p>
+<p>Positive : <strong>Quick Test (Optional):</strong> You can already chat with the starter agent right now by running <code>adk run city_concierge</code> and typing <code>exit</code> when done!</p>
+<h2 is-upgraded>Step 3: Add Custom Python Tools to <code>city_concierge/agent.py</code></h2>
+<p>Now let&#39;s upgrade the generated <code>city_concierge/agent.py</code> by giving our agent two real Python tools:</p>
 <ol type="1">
 <li><code>estimate_trip_budget</code> — Calculates a realistic trip budget breakdown (stay, food, local transport, activities).</li>
 <li><code>get_packing_checklist</code> — Generates a tailored packing list based on climate and trip style.</li>
 </ol>
 <p>Notice how <strong>type hints</strong> and <strong>clear docstrings</strong> tell Gemini <em>when</em> and <em>how</em> to call each Python function!</p>
+<p>Open <code>city_concierge/agent.py</code> in Cloud Shell Editor (or update it directly from the terminal):</p>
 <pre><code language="language-bash" class="language-bash">cat &lt;&lt;&#39;EOF&#39; &gt; city_concierge/agent.py
 from google.adk.agents import LlmAgent
 
