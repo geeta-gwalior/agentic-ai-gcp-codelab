@@ -581,7 +581,9 @@ Click on the **Events** or **Trace** tab in the left panel of the ADK Dev UI:
 Once you've verified everything works, return to your Cloud Shell terminal and press **`Ctrl + C`** to stop `adk web`.
 
 Negative
-: **Common Error Fix:** If `adk web` shows an empty dropdown, make sure you ran `adk web` from `~/adk-workshop` (the parent folder containing `trip_planner/`), NOT from inside `trip_planner/`.
+: **Common Error Fixes:**
+- **Empty dropdown in ADK UI:** Make sure you ran `adk web` from `~/adk-workshop` (the parent folder containing `trip_planner/`), NOT from inside `trip_planner/`.
+- **`404 NOT_FOUND` on `Publisher model ... gemini-3.x`:** Newer Gemini 3.x models on Vertex AI require `GOOGLE_CLOUD_LOCATION=global`. Either keep `model="gemini-2.5-flash"` in `trip_planner/agent.py` (works in `us-central1`), OR change `GOOGLE_CLOUD_LOCATION=global` in `trip_planner/.env` and restart `adk web`.
 
 <!-- ------------------------ -->
 ## Deploy Live to Google Cloud Run

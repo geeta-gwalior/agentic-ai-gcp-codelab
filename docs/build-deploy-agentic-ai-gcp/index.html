@@ -571,7 +571,11 @@ adk web --port 8080 --allow_origins=&#34;regex:https://.*\.cloudshell\.dev&#34;
 </ul>
 <h2 is-upgraded>Step 5: Stop the Local Server</h2>
 <p>Once you&#39;ve verified everything works, return to your Cloud Shell terminal and press <strong><code>Ctrl + C</code></strong> to stop <code>adk web</code>.</p>
-<p>Negative : <strong>Common Error Fix:</strong> If <code>adk web</code> shows an empty dropdown, make sure you ran <code>adk web</code> from <code>~/adk-workshop</code> (the parent folder containing <code>trip_planner/</code>), NOT from inside <code>trip_planner/</code>.</p>
+<p>Negative : <strong>Common Error Fixes:</strong></p>
+<ul>
+<li><strong>Empty dropdown in ADK UI:</strong> Make sure you ran <code>adk web</code> from <code>~/adk-workshop</code> (the parent folder containing <code>trip_planner/</code>), NOT from inside <code>trip_planner/</code>.</li>
+<li><strong><code>404 NOT_FOUND</code></strong><strong> on </strong><strong><code>Publisher model ... gemini-3.x</code></strong><strong>:</strong> Newer Gemini 3.x models on Vertex AI require <code>GOOGLE_CLOUD_LOCATION=global</code>. Either keep <code>model="gemini-2.5-flash"</code> in <code>trip_planner/agent.py</code> (works in <code>us-central1</code>), OR change <code>GOOGLE_CLOUD_LOCATION=global</code> in <code>trip_planner/.env</code> and restart <code>adk web</code>.</li>
+</ul>
 
 
       </google-codelab-step>
