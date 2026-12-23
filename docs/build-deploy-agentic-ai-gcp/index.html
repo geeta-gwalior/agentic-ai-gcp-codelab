@@ -612,8 +612,14 @@ echo &#34;Deploying $APP_NAME to project $GOOGLE_CLOUD_PROJECT in $CLOUD_RUN_REG
 <pre><code language="language-text" class="language-text">Allow unauthenticated invocations to [trip-planner-agent] (y/N)?
 </code></pre>
 <p>Type <strong><code>y</code></strong> and press <strong>Enter</strong> so you can open your live Agent UI directly in your browser!</p>
-<p>Positive : <strong>What just happened behind the scenes? </strong><code>adk deploy cloud_run --with_ui</code> automatically generated a production Dockerfile, built the container in Cloud Build, pushed it to Artifact Registry, provisioned a Cloud Run service with the ADK Web UI enabled, and gave you a secure HTTPS endpoint!</p>
-<h2 is-upgraded>Step 4: Test Your Live Production Agent!</h2>
+<h2 is-upgraded>Step 4: Set Vertex AI Location to <code>global</code> on Cloud Run</h2>
+<p>Cloud Run services always run in a specific region (<code>us-central1</code>), while <strong>Gemini 3.8 Flash</strong> on Vertex AI uses the <strong><code>global</code></strong> endpoint. Run this quick 5-second command so your deployed Cloud Run service calls Vertex AI at <code>global</code>:</p>
+<pre><code language="language-bash" class="language-bash">gcloud run services update $SERVICE_NAME \
+  --region=$CLOUD_RUN_REGION \
+  --update-env-vars=&#34;GOOGLE_GENAI_USE_VERTEXAI=TRUE,GOOGLE_CLOUD_PROJECT=$GOOGLE_CLOUD_PROJECT,GOOGLE_CLOUD_LOCATION=global&#34;
+</code></pre>
+<p>Positive : <strong>What just happened behind the scenes? </strong><code>adk deploy cloud_run --with_ui</code> automatically generated a production Dockerfile, built the container in Cloud Build, pushed it to Artifact Registry, and deployed your serverless agent to <code>us-central1</code> — and <code>gcloud run services update</code> pointed its Vertex AI calls to the <code>global</code> endpoint!</p>
+<h2 is-upgraded>Step 5: Test Your Live Production Agent!</h2>
 <p>When the command completes, you will see a live URL like:</p>
 <pre><code language="language-text" class="language-text">Service URL: https://trip-planner-agent-xxxxxxxxxx-uc.a.run.app
 </code></pre>
@@ -623,7 +629,7 @@ echo &#34;Deploying $APP_NAME to project $GOOGLE_CLOUD_PROJECT in $CLOUD_RUN_REG
 <li>Ask it to plan your dream weekend getaway!</li>
 <li><strong>Share your live URL</strong> in the Google Meet chat so everyone can see what you built!</li>
 </ol>
-<h2 is-upgraded>Step 5: Verify in Google Cloud Console (Optional)</h2>
+<h2 is-upgraded>Step 6: Verify in Google Cloud Console (Optional)</h2>
 <ol type="1">
 <li>In the Google Cloud Console, search for <strong>Cloud Run</strong> in the top search bar.</li>
 <li>Click <strong><code>trip-planner-agent</code></strong>.</li>

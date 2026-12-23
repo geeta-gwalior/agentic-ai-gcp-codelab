@@ -629,10 +629,19 @@ Allow unauthenticated invocations to [trip-planner-agent] (y/N)?
 ```
 Type **`y`** and press **Enter** so you can open your live Agent UI directly in your browser!
 
-Positive
-: **What just happened behind the scenes?** `adk deploy cloud_run --with_ui` automatically generated a production Dockerfile, built the container in Cloud Build, pushed it to Artifact Registry, provisioned a Cloud Run service with the ADK Web UI enabled, and gave you a secure HTTPS endpoint!
+### Step 4: Set Vertex AI Location to `global` on Cloud Run
+Cloud Run services always run in a specific region (`us-central1`), while **Gemini 3.8 Flash** on Vertex AI uses the **`global`** endpoint. Run this quick 5-second command so your deployed Cloud Run service calls Vertex AI at `global`:
 
-### Step 4: Test Your Live Production Agent!
+```bash
+gcloud run services update $SERVICE_NAME \
+  --region=$CLOUD_RUN_REGION \
+  --update-env-vars="GOOGLE_GENAI_USE_VERTEXAI=TRUE,GOOGLE_CLOUD_PROJECT=$GOOGLE_CLOUD_PROJECT,GOOGLE_CLOUD_LOCATION=global"
+```
+
+Positive
+: **What just happened behind the scenes?** `adk deploy cloud_run --with_ui` automatically generated a production Dockerfile, built the container in Cloud Build, pushed it to Artifact Registry, and deployed your serverless agent to `us-central1` — and `gcloud run services update` pointed its Vertex AI calls to the `global` endpoint!
+
+### Step 5: Test Your Live Production Agent!
 When the command completes, you will see a live URL like:
 ```text
 Service URL: https://trip-planner-agent-xxxxxxxxxx-uc.a.run.app
@@ -643,7 +652,7 @@ Service URL: https://trip-planner-agent-xxxxxxxxxx-uc.a.run.app
 3. Ask it to plan your dream weekend getaway!
 4. **Share your live URL** in the Google Meet chat so everyone can see what you built!
 
-### Step 5: Verify in Google Cloud Console (Optional)
+### Step 6: Verify in Google Cloud Console (Optional)
 1. In the Google Cloud Console, search for **Cloud Run** in the top search bar.
 2. Click **`trip-planner-agent`**.
 3. Explore the **Metrics**, **Logs**, and **Revisions** tabs — you now have a real, observable, serverless AI agent running in production on Google Cloud.
